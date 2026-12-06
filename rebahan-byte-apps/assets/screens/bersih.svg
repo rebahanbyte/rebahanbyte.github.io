@@ -9,6 +9,10 @@
     <filter id="heroShadow" x="-3%" y="-6%" width="106%" height="122%">
       <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#115e59" flood-opacity="0.18"/>
     </filter>
+    <linearGradient id="rbLogoBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d544f"/>
+      <stop offset="100%" stop-color="#147a72"/>
+    </linearGradient>
     <linearGradient id="heroGrad" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#0d544f"/>
       <stop offset="100%" stop-color="#115e59"/>
@@ -19,12 +23,6 @@
   <line x1="324" y1="0" x2="324" y2="1000" stroke="#ddd5c5" stroke-width="1.5"/>
   
   <g transform="translate(26,24) scale(0.47)">
-    <defs>
-      <linearGradient id="rbLogoBg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
-        <stop offset="0%" stop-color="#0d544f"/>
-        <stop offset="100%" stop-color="#147a72"/>
-      </linearGradient>
-    </defs>
     <rect x="3" y="3" width="58" height="58" rx="14" fill="url(#rbLogoBg)"/>
     <rect x="3.75" y="3.75" width="56.5" height="56.5" rx="13.25" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.5"/>
     <polygon points="14,36 32,45 32,51.5 14,42.5" fill="#cfc3ae"/>

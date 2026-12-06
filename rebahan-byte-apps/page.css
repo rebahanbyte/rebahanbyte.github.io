@@ -176,18 +176,18 @@ a.pf:hover {
 }
 
 .chip.c1 {
-  left: 20px;
-  top: -15px;
+  left: 16px;
+  top: -22px;
 }
 
 .chip.c2 {
-  right: 20px;
-  top: -15px;
+  right: 16px;
+  top: -22px;
 }
 
 .chip.c3 {
   left: 24px;
-  bottom: -15px;
+  bottom: -18px;
 }
 
 @media (max-width: 900px) {
