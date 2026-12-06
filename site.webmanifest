@@ -1,0 +1,15 @@
+{
+  "name": "Rebahan Byte Apps",
+  "short_name": "Rebahan Byte",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#faf7f2",
+  "theme_color": "#0f766e",
+  "icons": [
+    {
+      "src": "rebahan-byte-apps/assets/brand/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+/* ==========================================================================
+   Rebahan Byte — Shared Design Tokens (Konsep A: Ruang Kerja Hangat Editorial)
+   Aligned with PERSONAL-APP/app/ui/theme.slint
+   ========================================================================== */
+
+:root {
+  /* Surfaces */
+  --bg: #faf7f2;
+  --surface: #ffffff;
+  --surface-soft: #f2ede3;
+  --surface-hover: #eae3d5;
+
+  /* Borders */
+  --border: #ddd5c5;
+  --border-soft: #ede7da;
+
+  /* Typography colors (WCAG AA >= 5.18:1) */
+  --ink: #2b2720;
+  --ink-2: #645b4e;
+  --ink-3: #8c8273;
+
+  /* Brand accents */
+  --accent: #0f766e;
+  --accent-deep: #115e59;
+  --accent-dark: #0d544f;
+  --accent-tint: #e6f2f0;
+  --accent-ink: #0b4f4a;
+  --accent-on: #ffffff;
+
+  /* Secondary warm highlight */
+  --warn: #c2410c;
+  --warn-tint: #fdf1e2;
+  --warn-ink: #8a3b08;
+
+  /* Status */
+  --live: #15803d;
+
+  /* Code / terminal surface */
+  --code-bg: #221f1a;
+  --code-ink: #f2ece1;
+  --code-muted: #9f9585;
+
+  /* Radii */
+  --r-hero: 16px;
+  --r-card: 14px;
+  --r-md: 10px;
+  --r-sm: 7px;
+  --r-pill: 999px;
+
+  /* Elevation */
+  --shadow-sm: 0 8px 24px -16px rgba(43, 39, 32, 0.16);
+  --shadow-lg: 0 28px 68px -30px rgba(43, 39, 32, 0.22);
+
+  /* Typography */
+  --f-display: "Bricolage Grotesque", -apple-system, "Segoe UI", sans-serif;
+  --f-body: "Instrument Sans", -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  /* Layout */
+  --max: 1140px;
+  --gutter: max(22px, env(safe-area-inset-left, 0px));
+  --nav-h: 68px;
+}
+
+[data-theme="dark"] {
+  --bg: #141210;
+  --surface: #1d1a17;
+  --surface-soft: #26221e;
+  --surface-hover: #302b26;
+
+  --border: #36302a;
+  --border-soft: #2a2520;
+
+  --ink: #f5efe6;
+  --ink-2: #b9afa0;
+  --ink-3: #857b6d;
+
+  --accent: #2dd4bf;
+  --accent-deep: #5eead4;
+  --accent-dark: #14b8a6;
+  --accent-tint: rgba(45, 212, 191, 0.12);
+  --accent-ink: #5eead4;
+  --accent-on: #072623;
+
+  --warn: #fb923c;
+  --warn-tint: rgba(251, 146, 60, 0.14);
+  --warn-ink: #fdba74;
+
+  --live: #4ade80;
+
+  --code-bg: #0f0d0b;
+  --code-ink: #f2ece1;
+  --code-muted: #8c8273;
+
+  --shadow-sm: 0 10px 28px -16px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 36px 84px -32px rgba(0, 0, 0, 0.72);
+}
