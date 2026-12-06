@@ -235,8 +235,9 @@ a.pf:hover {
 
 .win-screen img {
   width: 100%;
+  height: auto;
   aspect-ratio: 16 / 10;
-  object-fit: cover;
+  object-fit: contain;
   transition: opacity 0.28s ease;
 }
 
@@ -418,8 +419,9 @@ a.pf:hover {
 
 .shot-frame img {
   width: 100%;
+  height: auto;
   aspect-ratio: 16 / 10;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 /* Release 2 PDF Teaser Card */
