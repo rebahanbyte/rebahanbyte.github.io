@@ -124,7 +124,7 @@
 
       if (titleEl) {
         const label = currentLang === "en" ? sc.labelEn : sc.labelId;
-        titleEl.textContent = `${cfg.appName} — ${label}`;
+        titleEl.textContent = `${cfg.appName} · ${label}`;
       }
       if (ramEl) {
         ramEl.textContent = `RAM ${sc.ram}`;
@@ -137,6 +137,17 @@
 
     renderPills();
     selectScreen(0);
+
+    document.querySelectorAll("[data-screen-idx]").forEach((card) => {
+      card.addEventListener("click", () => {
+        const idx = parseInt(card.dataset.screenIdx || "0", 10);
+        if (!Number.isNaN(idx)) {
+          selectScreen(idx);
+          progressVal = 0;
+          stageEl?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      });
+    });
 
     stageEl?.addEventListener("mouseenter", () => (isPaused = true));
     stageEl?.addEventListener("mouseleave", () => (isPaused = false));

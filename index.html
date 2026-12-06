@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Rebahan Byte Apps — Perawatan PC Ringan &amp; Alat PDF Offline untuk Windows</title>
-  <meta name="description" content="Rebahan Byte Apps adalah aplikasi desktop Windows native berbasis Rust dan Slint yang super ringan (10–14,3 MB RAM) untuk memantau sistem, membersihkan file sampah serta cache browser, mengelola Recycle Bin, dan menghapus aplikasi secara 100% offline." />
+  <title>Rebahan Byte Apps: Perawatan PC Ringan &amp; Alat PDF Offline untuk Windows</title>
+  <meta name="description" content="Rebahan Byte Apps adalah aplikasi desktop Windows native berbasis Rust dan Slint yang ringan (10-14,3 MB RAM) untuk memantau sistem, membersihkan file sampah serta cache browser, mengelola Recycle Bin, dan menghapus aplikasi secara offline." />
   <meta name="author" content="Rebahan Byte" />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://rebahanbyte.github.io/" />
@@ -14,34 +14,26 @@
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Rebahan Byte" />
-  <meta property="og:title" content="Rebahan Byte Apps — Rawat PC Windows dengan Tenang dan Ringan" />
-  <meta property="og:description" content="Aplikasi Windows native berbasis Rust dan Slint: monitor sistem, pembersih sampah, cache browser, Recycle Bin, dan uninstaller. 100% offline, gratis, open source MIT." />
+  <meta property="og:title" content="Rebahan Byte Apps: Rawat PC Windows dengan tenang dan ringan" />
+  <meta property="og:description" content="Aplikasi Windows native berbasis Rust dan Slint: monitor sistem, pembersih sampah, cache browser, Recycle Bin, dan uninstaller. Offline, gratis, open source MIT." />
   <meta property="og:url" content="https://rebahanbyte.github.io/" />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-
-  <link rel="stylesheet" href="shared/tokens.css?v=0.1.2" />
-  <link rel="stylesheet" href="shared/base.css?v=0.1.2" />
-  <link rel="stylesheet" href="rebahan-byte-apps/page.css?v=0.1.2" />
+  <link rel="stylesheet" href="shared/tokens.css?v=0.2.0" />
+  <link rel="stylesheet" href="shared/base.css?v=0.2.0" />
+  <link rel="stylesheet" href="rebahan-byte-apps/page.css?v=0.2.0" />
 </head>
 <body>
 
 <header class="top">
   <div class="wrap nav-bar">
     <a class="brand" href="#">
-      <img class="brand-mark" src="rebahan-byte-apps/assets/brand/favicon.svg" alt="Logo Rebahan Byte Apps" width="36" height="36" />
-      <span>
-        <strong>Rebahan Byte Apps</strong>
-        <small data-i18n="brand.sub">Perawatan PC &amp; Alat PDF Offline untuk Windows</small>
-      </span>
+      <img class="brand-mark" src="rebahan-byte-apps/assets/brand/favicon.svg" alt="Logo Rebahan Byte Apps" width="28" height="28" />
+      <strong>Rebahan Byte Apps</strong>
     </a>
     <span class="ver-pill" id="navVer">v0.1.1</span>
 
     <nav class="nav-links" aria-label="Navigasi utama">
       <a href="#fitur" data-i18n="nav.feat">Fitur</a>
-      <a href="#video" data-i18n="nav.video">Video</a>
       <a href="#rilis-2" data-i18n="nav.roadmap">Rilis 2</a>
       <a href="#install" data-i18n="nav.install">Install</a>
       <a href="#changelog" data-i18n="nav.changelog">Changelog</a>
@@ -55,13 +47,13 @@
         <button type="button" data-lang="en">EN</button>
       </div>
       <button type="button" class="icon-btn" id="themeBtn" aria-label="Ganti tema gelap atau terang">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
           <circle cx="12" cy="12" r="9" />
           <path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor" />
         </svg>
       </button>
       <a class="gh-btn" href="https://github.com/rebahanbyte/rebahan-byte-apps" target="_blank" rel="noopener">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
           <path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.1c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.9 1.3 1.9 1.3 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.4 11.4 0 0 1 6 0C17 4.9 18 5.2 18 5.2c.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z" />
         </svg>
         <span class="gh-label">GitHub</span>
@@ -72,279 +64,193 @@
 </header>
 
 <main>
-  <!-- HERO -->
+  <!-- ABOVE-THE-FOLD HERO + LIVE APP PREVIEW -->
   <section class="hero">
-    <div class="wrap">
-      <a class="announce-pill" href="#rilis-2">
-        <span class="badge" data-i18n="hero.tag">RILIS 2 SEGERA</span>
-        <span data-i18n="hero.announce">Alat PDF Offline: kompres, gabung, dan pisah PDF tanpa upload</span>
-        <span class="arrow" aria-hidden="true">→</span>
-      </a>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1>
+          <span data-i18n="hero.t1">Rawat PC Windows</span><br />
+          <span class="accent-word" data-i18n="hero.t2">dengan tenang dan ringan.</span>
+        </h1>
+        <p class="lead" data-i18n="hero.lead">
+          Monitor CPU dan RAM, bersihkan file sampah serta cache browser, kelola Recycle Bin, dan hapus aplikasi dari satu app Rust + Slint. Bekerja offline, tanpa iklan, dan tanpa telemetri.
+        </p>
 
-      <div class="hero-eyebrow">
-        <span class="eyebrow live" data-i18n="hero.eyebrow">Utilitas Windows native · gratis · open source</span>
+        <div class="cta-row">
+          <a class="btn primary" id="heroDlSetup" href="https://github.com/rebahanbyte/rebahan-byte-apps/releases/latest">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M3 5.6 10.4 4.6v6.9H3zM11.4 4.4 21 3v8.5h-9.6zM3 12.5h7.4v6.9L3 18.4zM11.4 12.5H21V21l-9.6-1.4z" />
+            </svg>
+            <span data-i18n="hero.dlSetup">Unduh Installer Windows</span>
+          </a>
+          <a class="btn" id="heroDlPortable" href="https://github.com/rebahanbyte/rebahan-byte-apps/releases/latest">
+            <span data-i18n="hero.dlPortable">Versi Portable (.exe)</span>
+          </a>
+        </div>
+
+        <div class="hero-facts">
+          <div class="fact">
+            <b>9,8 - 14,3 MB RAM</b>
+            <span data-i18n="fact.ram">Teruji di Windows 11 (target maks 30 MB)</span>
+          </div>
+          <div class="fact">
+            <b id="heroSetupStat">5,9 MB Installer</b>
+            <span data-i18n="fact.os">Windows 10 / 11 x64 · Indonesia &amp; English</span>
+          </div>
+          <div class="fact">
+            <b data-i18n="fact.off">Offline &amp; 0 Telemetri</b>
+            <span data-i18n="fact.offSub">Tanpa akun, tanpa service latar belakang</span>
+          </div>
+          <div class="fact">
+            <b>Open Source MIT</b>
+            <span data-i18n="fact.sha">Rilis GitHub disertai SHA256SUMS.txt</span>
+          </div>
+        </div>
       </div>
 
-      <h1>
-        <span data-i18n="hero.t1">Rawat PC Windows</span><br />
-        <span class="accent-word" data-i18n="hero.t2">dengan tenang dan ringan.</span>
-      </h1>
-
-      <p class="lead" data-i18n="hero.lead">
-        Pantau CPU dan RAM, bersihkan file sampah serta cache browser, kelola Recycle Bin, dan hapus aplikasi dari satu app Rust dan Slint yang cepat. Bekerja 100% offline, tanpa iklan, dan tanpa telemetri.
-      </p>
-
-      <div class="cta-row">
-        <a class="btn primary" id="heroDlSetup" href="https://github.com/rebahanbyte/rebahan-byte-apps/releases/latest">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-            <path d="M3 5.6 10.4 4.6v6.9H3zM11.4 4.4 21 3v8.5h-9.6zM3 12.5h7.4v6.9L3 18.4zM11.4 12.5H21V21l-9.6-1.4z" />
-          </svg>
-          <span data-i18n="hero.dlSetup">Unduh Installer Windows</span>
-        </a>
-        <a class="btn" id="heroDlPortable" href="https://github.com/rebahanbyte/rebahan-byte-apps/releases/latest">
-          <span data-i18n="hero.dlPortable">Versi Portable (.exe)</span>
-        </a>
-      </div>
-
-      <div class="hero-meta">
-        <span data-i18n="hero.meta1">Windows 10 / 11 x64</span>
-        <span data-i18n="hero.meta2">RAM 10–14,3 MB (teruji)</span>
-        <span data-i18n="hero.meta3">Indonesia &amp; English</span>
-        <span data-i18n="hero.meta4">MIT · open source</span>
-      </div>
-
-      <div class="proof-row">
-        <a class="pf" href="https://github.com/rebahanbyte/rebahan-byte-apps/stargazers" target="_blank" rel="noopener">
-          <span class="ic">★</span><b id="pStars">0</b> <span data-i18n="proof.stars">star di GitHub</span>
-        </a>
-        <span class="pf">
-          <span class="ic">↓</span><b id="pDl">0</b> <span data-i18n="proof.dl">kali diunduh</span>
-        </span>
-        <a class="pf" href="https://github.com/rebahanbyte/rebahan-byte-apps/forks" target="_blank" rel="noopener">
-          <span class="ic">⑂</span><b id="pForks">0</b> <span data-i18n="proof.forks">fork</span>
-        </a>
-        <a class="pf star-cta" href="https://github.com/rebahanbyte/rebahan-byte-apps" target="_blank" rel="noopener">
-          <span class="ic">★</span><span data-i18n="proof.cta">Suka? Beri star di GitHub</span> →
-        </a>
-      </div>
-
-      <!-- INTERACTIVE SCREENSHOT STAGE -->
       <div class="showcase" id="showcaseStage">
-        <div class="stage reveal">
-          <div class="chip c1"><span class="dot"></span><span data-i18n="chip.1">100% Offline · 0 Telemetri</span></div>
-          <div class="chip c2"><span class="dot"></span><span data-i18n="chip.2">Puncak RAM 14,3 MB</span></div>
-          <div class="chip c3"><span class="dot"></span><span data-i18n="chip.3">Rilis Terverifikasi SHA256</span></div>
-
-          <div class="app-window">
-            <div class="win-bar">
-              <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-              <span id="winTitle">Rebahan Byte Apps — Beranda</span>
-              <span id="winRam">RAM 13,2 MB</span>
-            </div>
-            <div class="win-screen">
-              <img id="winImg" src="rebahan-byte-apps/assets/screens/beranda.svg" alt="Tampilan Beranda Rebahan Byte Apps" width="1600" height="1000" />
-            </div>
+        <div class="app-window">
+          <div class="win-bar">
+            <span class="win-bar-left">
+              <img src="rebahan-byte-apps/assets/brand/favicon.svg" alt="" width="15" height="15" />
+              <span id="winTitle">Rebahan Byte Apps · Beranda</span>
+            </span>
+            <span class="win-ram" id="winRam">RAM 13,2 MB</span>
+          </div>
+          <div class="win-screen">
+            <img id="winImg" src="rebahan-byte-apps/assets/screens/beranda.svg" alt="Tampilan Beranda Rebahan Byte Apps" width="1600" height="1000" fetchpriority="high" />
           </div>
         </div>
 
-        <div class="screen-pills" id="screenPills" role="tablist" aria-label="Pilih tampilan aplikasi"></div>
-        <div class="progress-track" aria-hidden="true"><span class="progress-fill" id="progressFill"></span></div>
+        <div class="showcase-bar">
+          <div class="screen-pills" id="screenPills" role="tablist" aria-label="Pilih tampilan aplikasi"></div>
+          <div class="progress-track" aria-hidden="true"><span class="progress-fill" id="progressFill"></span></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- STATS BAR -->
-  <div class="wrap">
-    <div class="stats-bar reveal">
-      <div class="stat-item">
-        <b><span data-count-to="14.3" data-decimals="1">14,3</span><small>MB</small></b>
-        <p data-i18n="st.1">Puncak RAM terukur di Windows 11 di seluruh halaman, jauh di bawah batas 30 MB.</p>
-      </div>
-      <div class="stat-item">
-        <b><span data-count-to="5.9" data-decimals="1">5,9</span><small>MB</small></b>
-        <p data-i18n="st.2">Ukuran installer NSIS Windows yang ringkas. Cepat diunduh dan bersih saat dihapus.</p>
-      </div>
-      <div class="stat-item">
-        <b>0<small data-i18n="st.3u">server</small></b>
-        <p data-i18n="st.3">Tanpa akun, tanpa upload ke cloud, dan tanpa pelacak. Semua tetap di PC milikmu.</p>
-      </div>
-      <div class="stat-item">
-        <b><span data-count-to="100" data-decimals="0">100</span><small>%</small></b>
-        <p data-i18n="st.4">Native Rust dan Slint UI, bukan browser berat yang dibungkus menjadi aplikasi.</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- VIDEO DEMO -->
-  <section class="section wrap" id="video">
-    <div class="section-head center reveal">
-      <span class="eyebrow" data-i18n="v.eye">Video Demo</span>
-      <h2 data-i18n="v.t">Lihat Rebahan Byte Apps beraksi.</h2>
-      <p class="lead" data-i18n="v.lead">Tur singkat Beranda, Monitor Sistem, pembersihan file aman, Recycle Bin, dan Uninstaller aplikasi yang berjalan ringan di Windows 11.</p>
+  <!-- UNIFIED COMPACT FEATURE GRID -->
+  <section class="section wrap" id="fitur">
+    <div class="section-head">
+      <h2 data-i18n="feat.t">Semua alat perawatan PC dalam satu jendela</h2>
+      <p class="lead" data-i18n="feat.sub">Klik modul di bawah untuk melihat tampilannya di pratinjau.</p>
     </div>
 
-    <div class="video-box reveal" id="videoWrap">
-      <video id="demoVideo" preload="metadata" playsinline controls hidden></video>
-      <img class="video-poster" id="videoPosterImg" src="rebahan-byte-apps/assets/video/poster.svg" alt="Poster video demo Rebahan Byte Apps" width="1600" height="900" />
-      <button type="button" class="video-play" id="videoPlayBtn" aria-label="Putar video demo">
-        <span>
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" /></svg>
-        </span>
+    <div class="feat-grid">
+      <button type="button" class="feat-item" data-screen-idx="0">
+        <div class="feat-top">
+          <h3 data-i18n="fc.1t">Beranda</h3>
+          <span class="feat-ram">13,2 MB</span>
+        </div>
+        <p data-i18n="fc.1p">Ringkasan drive C:, RAM, CPU, total file yang bisa dibersihkan, dan pintasan pemindaian cepat.</p>
+      </button>
+
+      <button type="button" class="feat-item" data-screen-idx="1">
+        <div class="feat-top">
+          <h3 data-i18n="fc.2t">Monitor Sistem</h3>
+          <span class="feat-ram">14,2 MB</span>
+        </div>
+        <p data-i18n="fc.2p">Pemantauan CPU, memori, disk per drive, jaringan, baterai, 5 program terberat, dan salin spesifikasi.</p>
+      </button>
+
+      <button type="button" class="feat-item" data-screen-idx="2">
+        <div class="feat-top">
+          <h3 data-i18n="fc.3t">Bersih-bersih Drive</h3>
+          <span class="feat-ram">10,1 MB</span>
+        </div>
+        <p data-i18n="fc.3p">Pindai folder Temp, cache Windows Update, thumbnail, dan crash dump dengan pratinjau per file sebelum hapus.</p>
+      </button>
+
+      <button type="button" class="feat-item" data-screen-idx="3">
+        <div class="feat-top">
+          <h3 data-i18n="fc.4t">Cache Browser</h3>
+          <span class="feat-ram">10,1 MB</span>
+        </div>
+        <p data-i18n="fc.4p">Bersihkan cache Chrome, Edge, Brave, dan Firefox per profil tanpa menyentuh login, riwayat, atau sandi.</p>
+      </button>
+
+      <button type="button" class="feat-item" data-screen-idx="4">
+        <div class="feat-top">
+          <h3 data-i18n="fc.5t">Recycle Bin</h3>
+          <span class="feat-ram">9,8 MB</span>
+        </div>
+        <p data-i18n="fc.5p">Lihat jumlah item dan total ukuran Recycle Bin di tiap drive, buka di Explorer, atau kosongkan dengan konfirmasi.</p>
+      </button>
+
+      <button type="button" class="feat-item" data-screen-idx="5">
+        <div class="feat-top">
+          <h3 data-i18n="fc.6t">Uninstaller</h3>
+          <span class="feat-ram">10,1 MB</span>
+        </div>
+        <p data-i18n="fc.6p">Cari dan urutkan program terpasang berdasarkan nama, ukuran, atau tanggal pasang, lalu jalankan uninstaller bawaan.</p>
       </button>
     </div>
-    <p class="video-caption" id="videoNote" data-i18n="v.note">Placeholder video aktif. Tambahkan demo.mp4 ke rebahan-byte-apps/assets/video/ dan isi videoSrc di config.js.</p>
   </section>
 
-  <!-- FEATURE 1: BERANDA & MONITOR -->
-  <section class="section wrap" id="fitur">
-    <div class="section-head reveal">
-      <span class="eyebrow" data-i18n="f1.eye">Beranda &amp; Monitor</span>
-      <h2 data-i18n="f1.t">Pantau kesehatan PC tanpa bikin berat.</h2>
-      <p class="lead" data-i18n="f1.lead">Lihat beban CPU, memori, dan ruang penyimpanan dalam ruang kerja hangat yang tetap di kisaran 10 sampai 14 MB RAM saat memantau.</p>
-    </div>
-    <div class="split">
-      <div class="split-copy reveal">
-        <h3 data-i18n="f1.h3">Tampilan tenang, angka terukur</h3>
-        <p data-i18n="f1.p">Setiap halaman diuji langsung di Windows 11 dengan batas ketat 30 MB RAM, baik saat aktif maupun diminimalkan.</p>
-        <div class="spec">
-          <div class="spec-row"><span class="spec-k" data-i18n="f1.k1">Beranda</span><span class="spec-v" data-i18n="f1.v1">Rata-rata 13,2 MB RAM dengan ringkasan kondisi PC dan pintasan cepat</span></div>
-          <div class="spec-row"><span class="spec-k" data-i18n="f1.k2">Monitor Sistem</span><span class="spec-v" data-i18n="f1.v2">Rata-rata 14,2 MB RAM untuk pemantauan CPU, RAM, dan disk langsung</span></div>
-          <div class="spec-row"><span class="spec-k" data-i18n="f1.k3">Keterbacaan</span><span class="spec-v" data-i18n="f1.v3">Palet ruang kerja hangat dengan kontras tinggi standar WCAG AA</span></div>
-          <div class="spec-row"><span class="spec-k" data-i18n="f1.k4">Tanpa beban</span><span class="spec-v" data-i18n="f1.v4">Tidak meninggalkan service latar belakang saat aplikasi ditutup</span></div>
-        </div>
-      </div>
-      <div class="shot-frame reveal">
-        <img src="rebahan-byte-apps/assets/screens/monitor.svg" alt="Tampilan Monitor Sistem Rebahan Byte Apps" loading="lazy" width="1600" height="1000" />
-      </div>
-    </div>
-  </section>
-
-  <!-- FEATURE 2: BERSIH & CACHE BROWSER -->
-  <section class="section wrap" id="bersih">
-    <div class="split rev">
-      <div class="split-copy reveal">
-        <span class="eyebrow" data-i18n="f2.eye">Bersih &amp; Cache</span>
-        <h2 style="margin:14px 0 14px" data-i18n="f2.t">Bersihkan sampah secara aman, bukan membabi buta.</h2>
-        <p data-i18n="f2.lead">Pindai folder sementara Windows dan cache browser dengan pratinjau ukuran yang jelas sebelum kamu memutuskan menghapus apa pun.</p>
-        <div class="spec">
-          <div class="spec-row"><span class="spec-k" data-i18n="f2.k1">Sampah sistem</span><span class="spec-v" data-i18n="f2.v1">Membersihkan folder temp Windows dan sisa cache dengan aman</span></div>
-          <div class="spec-row"><span class="spec-k" data-i18n="f2.k2">Cache browser</span><span class="spec-v" data-i18n="f2.v2">Hapus cache browser tanpa menyentuh kata sandi maupun bookmark</span></div>
-          <div class="spec-row"><span class="spec-k" data-i18n="f2.k3">Memori</span><span class="spec-v" data-i18n="f2.v3">Berjalan di kisaran 10,1 MB RAM saat memindai dan membersihkan</span></div>
-        </div>
-      </div>
-      <div class="shot-frame reveal">
-        <img src="rebahan-byte-apps/assets/screens/bersih.svg" alt="Tampilan Pembersihan Sistem Rebahan Byte Apps" loading="lazy" width="1600" height="1000" />
-      </div>
-    </div>
-  </section>
-
-  <!-- FEATURE 3: RECYCLE BIN & UNINSTALLER -->
-  <section class="section wrap" id="uninstaller">
-    <div class="split">
-      <div class="split-copy reveal">
-        <span class="eyebrow" data-i18n="f3.eye">Recycle Bin &amp; Uninstaller</span>
-        <h2 style="margin:14px 0 14px" data-i18n="f3.t">Rapikan ruang simpan dan aplikasi dalam hitungan detik.</h2>
-        <p data-i18n="f3.lead">Periksa dan kosongkan Recycle Bin dengan konfirmasi jelas, atau cari dan hapus program Windows terpasang dari satu antarmuka yang konsisten.</p>
-        <div class="spec">
-          <div class="spec-row"><span class="spec-k" data-i18n="f3.k1">Recycle Bin</span><span class="spec-v" data-i18n="f3.v1">Lihat total ukuran dan kosongkan dengan konfirmasi aman (~9,8 MB RAM)</span></div>
-          <div class="spec-row"><span class="spec-k" data-i18n="f3.k2">Uninstaller</span><span class="spec-v" data-i18n="f3.v2">Cari program terpasang dan jalankan penghapusan dengan cepat</span></div>
-          <div class="spec-row"><span class="spec-k" data-i18n="f3.k3">Dwibahasa</span><span class="spec-v" data-i18n="f3.v3">Ganti bahasa Indonesia atau Inggris langsung dari Pengaturan</span></div>
-        </div>
-      </div>
-      <div class="shot-frame reveal">
-        <img src="rebahan-byte-apps/assets/screens/uninstaller.svg" alt="Tampilan Uninstaller Rebahan Byte Apps" loading="lazy" width="1600" height="1000" />
-      </div>
-    </div>
-  </section>
-
-  <!-- PRIVACY & TRUST -->
-  <section class="section wrap" id="privasi">
-    <div class="section-head reveal">
-      <span class="eyebrow" data-i18n="sec.eye">Privasi &amp; Kepercayaan</span>
-      <h2 data-i18n="sec.t">Dibuat untuk menghormati komputermu.</h2>
-      <p class="lead" data-i18n="sec.lead">Banyak utilitas pembersih PC dipenuhi iklan, pelacak, atau peringatan palsu. Rebahan Byte Apps mengambil jalan sebaliknya.</p>
-    </div>
-    <div class="cards-3">
-      <div class="card reveal">
-        <div class="card-icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /></svg>
-        </div>
-        <h3 data-i18n="sec.c1">100% Offline</h3>
-        <p data-i18n="sec.c1p">Tanpa login, tanpa kewajiban sync cloud, dan tanpa telemetri yang dikirim ke mana pun.</p>
-      </div>
-      <div class="card reveal">
-        <div class="card-icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" /></svg>
-        </div>
-        <h3 data-i18n="sec.c2">Open Source MIT</h3>
-        <p data-i18n="sec.c2p">Seluruh kode sumber Rust dan Slint terbuka di GitHub agar bisa diperiksa siapa saja.</p>
-      </div>
-      <div class="card reveal">
-        <div class="card-icon" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 12l2 2 4-4" /><rect x="3" y="4" width="18" height="16" rx="2" /></svg>
-        </div>
-        <h3 data-i18n="sec.c3">Checksum SHA256</h3>
-        <p data-i18n="sec.c3p">Setiap rilis disertai berkas SHA256SUMS.txt agar keutuhan berkas unduhan bisa kamu verifikasi sendiri.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- RELEASE 2 ROADMAP: OFFLINE PDF TOOLS -->
+  <!-- COMPACT RELEASE 2 STRIP -->
   <section class="section wrap" id="rilis-2">
-    <div class="roadmap-panel reveal">
+    <div class="roadmap-strip">
       <div>
-        <span class="soon-pill"><i></i><span data-i18n="r2.tag">Hadir di Rilis 2</span></span>
-        <h2 style="margin:16px 0 14px" data-i18n="r2.t">Alat PDF Offline, langsung di mejamu.</h2>
-        <p class="lead" data-i18n="r2.lead">Kompres, gabung, dan pisah dokumen PDF sensitif langsung di PC Windows tanpa mengunggah satu byte pun ke server web asing.</p>
-        <div class="spec" style="margin-top:22px">
-          <div class="spec-row"><span class="spec-k" data-i18n="r2.k1">Kompres PDF</span><span class="spec-v" data-i18n="r2.v1">Kecilkan ukuran dokumen untuk email atau portal dengan teks tetap tajam</span></div>
-          <div class="spec-row"><span class="spec-k" data-i18n="r2.k2">Gabung &amp; Pisah</span><span class="spec-v" data-i18n="r2.v2">Satukan laporan atau ambil halaman tertentu dalam hitungan detik</span></div>
-          <div class="spec-row"><span class="spec-k" data-i18n="r2.k3">Privat bawaan</span><span class="spec-v" data-i18n="r2.v3">Faktur, KTP, dan dokumen kantor tidak pernah keluar dari komputermu</span></div>
+        <div class="roadmap-head">
+          <h2 data-i18n="r2.t">Alat PDF Offline</h2>
+          <span class="tag-warn" data-i18n="r2.tag">Rilis 2</span>
         </div>
-        <p class="roadmap-watch" data-i18n="r2.watch">Ingin dikabari saat rilis? Klik <a href="https://github.com/rebahanbyte/rebahan-byte-apps" target="_blank" rel="noopener">Watch → Custom → Releases</a> di GitHub.</p>
+        <p class="lead" data-i18n="r2.lead">Proses dokumen kantor langsung di PC Windows tanpa mengunggah berkas ke situs pihak ketiga.</p>
+        <p class="roadmap-watch" data-i18n="r2.watch">Pantau rilis baru lewat <a href="https://github.com/rebahanbyte/rebahan-byte-apps" target="_blank" rel="noopener">Watch Releases di GitHub</a>.</p>
       </div>
 
-      <div class="pdf-stack" aria-label="Pratinjau modul PDF Rilis 2">
-        <div class="pdf-card">
-          <div>
-            <strong>Kompres PDF Lokal</strong>
-            <span>Perkecil file laporan 18 MB menjadi di bawah 2 MB tanpa internet.</span>
-          </div>
-          <span class="pdf-badge">Rilis 2</span>
+      <div class="pdf-list">
+        <div class="pdf-mini">
+          <strong data-i18n="r2.k1">Kompres &amp; Ukuran</strong>
+          <span data-i18n="r2.v1">Kecilkan PDF ke target KB tertentu dengan teks tetap bisa diseleksi.</span>
         </div>
-        <div class="pdf-card">
-          <div>
-            <strong>Gabung Dokumen</strong>
-            <span>Susun urutan berkas dan gabungkan dalam satu klik di perangkat lokal.</span>
-          </div>
-          <span class="pdf-badge">Rilis 2</span>
+        <div class="pdf-mini">
+          <strong data-i18n="r2.k2">Gabung &amp; Pisah</strong>
+          <span data-i18n="r2.v2">Gabung PDF/gambar dan ekstrak halaman tertentu secara lokal.</span>
         </div>
-        <div class="pdf-card">
-          <div>
-            <strong>Pisah Halaman</strong>
-            <span>Ekstrak rentang halaman tertentu langsung ke folder tujuan pilihanmu.</span>
-          </div>
-          <span class="pdf-badge">Rilis 2</span>
+        <div class="pdf-mini">
+          <strong data-i18n="r2.k3">Konversi</strong>
+          <span data-i18n="r2.v3">PDF ke JPG, ekstrak teks, dan hitung kata tanpa internet.</span>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPACT VIDEO PLACEHOLDER (SKIPPED UNTIL DEMO RECORDED) -->
+  <section class="section wrap" id="video">
+    <div class="video-row">
+      <div class="video-box" id="videoWrap">
+        <video id="demoVideo" preload="metadata" playsinline controls hidden></video>
+        <img class="video-poster" id="videoPosterImg" src="rebahan-byte-apps/assets/video/poster.svg" alt="Poster video demo Rebahan Byte Apps" width="1600" height="900" loading="lazy" />
+        <button type="button" class="video-play" id="videoPlayBtn" aria-label="Putar video demo">
+          <span>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" /></svg>
+          </span>
+        </button>
+      </div>
+      <div class="video-info">
+        <h2 data-i18n="v.t">Video demo singkat</h2>
+        <p class="lead" data-i18n="v.lead">Tur singkat Beranda, Monitor Sistem, pembersihan file aman, Recycle Bin, dan Uninstaller yang berjalan ringan di Windows 11.</p>
+        <p class="video-caption" id="videoNote" data-i18n="v.note">Video demo sedang disiapkan. Tambahkan demo.mp4 ke rebahan-byte-apps/assets/video/ saat siap.</p>
       </div>
     </div>
   </section>
 
   <!-- INSTALL & LATEST RELEASE -->
   <section class="section wrap" id="install">
-    <div class="section-head reveal">
-      <span class="eyebrow" data-i18n="i.eye">Install</span>
-      <h2 data-i18n="i.t">Unduh. Buka. Selesai.</h2>
-      <p class="lead" data-i18n="i.lead">Gratis selamanya dengan lisensi MIT. Pilih installer standar Windows atau versi portable yang langsung dijalankan.</p>
+    <div class="section-head">
+      <h2 data-i18n="i.t">Pasang di Windows</h2>
+      <p class="lead" data-i18n="i.lead">Gratis dengan lisensi MIT. Pilih installer NSIS standar atau versi portable tanpa instalasi.</p>
     </div>
 
     <div class="install-grid">
-      <div class="card reveal">
-        <h3 data-i18n="i.h">Cara install di Windows</h3>
+      <div class="card">
+        <h3 data-i18n="i.h">Langkah pemasangan</h3>
         <ol class="steps-list">
           <li data-i18n="i.s1">Unduh <strong>rebahan-byte-0.1.1-x64-setup.exe</strong> (5,9 MB) atau versi portable <strong>rebahan-byte.exe</strong>.</li>
-          <li data-i18n="i.s2">Karena aplikasi open source ini belum memakai sertifikat berbayar, Windows SmartScreen bisa menampilkan <strong>Windows protected your PC</strong>. Klik <strong>More info → Run anyway</strong>.</li>
-          <li data-i18n="i.s3">Ikuti langkah installer sampai selesai. Untuk memverifikasi SHA256 di PowerShell, jalankan:</li>
+          <li data-i18n="i.s2">Jika Windows SmartScreen menampilkan peringatan (karena belum memakai sertifikat berbayar), klik <strong>More info → Run anyway</strong>.</li>
+          <li data-i18n="i.s3">Verifikasi integritas berkas di PowerShell dengan SHA256SUMS.txt:</li>
         </ol>
         <div class="cmd-box">
           <span id="shaCmdText">Get-FileHash .\rebahan-byte-0.1.1-x64-setup.exe -Algorithm SHA256</span>
@@ -352,20 +258,19 @@
         </div>
       </div>
 
-      <div class="card reveal">
-        <span class="eyebrow" data-i18n="i.rel">Rilis terbaru</span>
+      <div class="card">
+        <h3 data-i18n="i.rel">Rilis terbaru</h3>
         <dl class="release-dl">
           <div><dt data-i18n="i.d1">Versi</dt><dd id="relVer">v0.1.1</dd></div>
           <div><dt data-i18n="i.d2">Installer</dt><dd id="relSetupSize">5,9 MB</dd></div>
           <div><dt data-i18n="i.d3">Portable</dt><dd id="relPortableSize">17,6 MB</dd></div>
           <div><dt data-i18n="i.d4">Sistem</dt><dd>Windows 10 / 11 (x64)</dd></div>
           <div><dt data-i18n="i.d5">Bahasa</dt><dd>Indonesia · English</dd></div>
-          <div><dt data-i18n="i.d6">Lisensi</dt><dd>MIT · open source</dd></div>
+          <div><dt data-i18n="i.d6">Lisensi</dt><dd>MIT</dd></div>
         </dl>
-        <div class="cta-row" style="justify-content:flex-start">
+        <div class="cta-row">
           <a class="btn primary sm" id="relDlSetup" href="https://github.com/rebahanbyte/rebahan-byte-apps/releases/latest" data-i18n="hero.dlSetup">Unduh Installer Windows</a>
           <a class="btn sm" id="relDlPortable" href="https://github.com/rebahanbyte/rebahan-byte-apps/releases/latest" data-i18n="hero.dlPortable">Versi Portable (.exe)</a>
-          <a class="btn ghost sm" href="https://github.com/rebahanbyte/rebahan-byte-apps/releases" target="_blank" rel="noopener" data-i18n="i.notes">Semua rilis</a>
         </div>
       </div>
     </div>
@@ -373,77 +278,72 @@
 
   <!-- CHANGELOG -->
   <section class="section wrap" id="changelog">
-    <div class="section-head reveal">
-      <span class="eyebrow">Changelog</span>
-      <h2 data-i18n="cl.t">Apa yang baru.</h2>
-      <p class="lead" data-i18n="cl.lead">Semua catatan rilis dan perbaikan Rebahan Byte Apps, tersinkron otomatis dari GitHub Releases.</p>
+    <div class="section-head">
+      <h2 data-i18n="cl.t">Catatan rilis</h2>
+      <p class="lead" data-i18n="cl.lead">Riwayat versi Rebahan Byte Apps, tersinkron dari GitHub Releases.</p>
     </div>
-    <div class="cl-list reveal" id="clList">
-      <p style="color:var(--ink-3)" data-i18n="cl.load">Memuat changelog...</p>
+    <div class="cl-list" id="clList">
+      <p style="color:var(--ink-3);margin:0" data-i18n="cl.load">Memuat changelog...</p>
     </div>
     <div class="cl-actions">
       <button type="button" class="btn sm" id="clMore" hidden data-i18n="cl.more">Lihat semua rilis</button>
-      <a class="btn ghost sm" href="https://github.com/rebahanbyte/rebahan-byte-apps/releases" target="_blank" rel="noopener" data-i18n="cl.gh">Rilis di GitHub →</a>
+      <a class="btn ghost sm" href="https://github.com/rebahanbyte/rebahan-byte-apps/releases" target="_blank" rel="noopener" data-i18n="cl.gh">Lihat di GitHub</a>
     </div>
   </section>
 
-  <!-- FAQ -->
-  <section class="section wrap" id="faq">
-    <div class="section-head reveal">
-      <span class="eyebrow">FAQ</span>
-      <h2 data-i18n="q.t">Yang sering ditanyakan.</h2>
-    </div>
-    <div class="faq-list reveal">
-      <details>
-        <summary data-i18n="q.1">Apakah Rebahan Byte Apps benar-benar gratis?</summary>
-        <p data-i18n="q.1a">Ya. Aplikasi ini dirilis dengan lisensi MIT, tanpa iklan, tanpa langganan, dan tanpa fitur berbayar tersembunyi.</p>
-      </details>
-      <details>
-        <summary data-i18n="q.2">Kenapa Windows SmartScreen menampilkan peringatan saat pertama dibuka?</summary>
-        <p data-i18n="q.2a">Sertifikat penandatanganan kode Windows membutuhkan biaya tahunan yang tinggi. Seluruh kode sumber terbuka di GitHub dan setiap rilis disertai SHA256SUMS.txt agar berkas bisa diverifikasi sendiri. Cukup klik More info lalu Run anyway sekali saja.</p>
-      </details>
-      <details>
-        <summary data-i18n="q.3">Apakah aplikasi ini mengirim data atau telemetri ke internet?</summary>
-        <p data-i18n="q.3a">Tidak. Rebahan Byte Apps berjalan 100% offline. Daftar file, aplikasi terpasang, dan kondisi sistem tetap berada di PC milikmu.</p>
-      </details>
-      <details>
-        <summary data-i18n="q.4">Seberapa ringan dibanding aplikasi utilitas PC lainnya?</summary>
-        <p data-i18n="q.4a">Dibangun secara native dengan Rust dan Slint, hasil uji di Windows 11 mencatat penggunaan RAM 9,8 MB sampai puncak 14,3 MB di seluruh halaman, jauh di bawah batas 30 MB.</p>
-      </details>
-      <details>
-        <summary data-i18n="q.5">Kapan fitur Alat PDF Offline tersedia?</summary>
-        <p data-i18n="q.5a">Alat PDF Offline direncanakan hadir pada Rilis 2. Kamu bisa mengaktifkan Watch Releases di GitHub agar langsung mendapat kabar saat rilis.</p>
-      </details>
-    </div>
-  </section>
-
-  <!-- DONASI / TRAKTIR KOPI -->
-  <section class="section wrap" id="donasi">
-    <div class="donate-grid">
-      <div class="qris-col reveal">
-        <a class="qris-frame" id="qrisLink" href="https://saweria.co/rebahanbyte" target="_blank" rel="noopener">
-          <img id="qrisImg" src="rebahan-byte-apps/assets/donate/qris-placeholder.svg" alt="Placeholder QRIS dukungan Rebahan Byte" width="600" height="600" loading="lazy" />
-        </a>
-        <div class="qris-meta">
-          <span id="qrisPlatform">Saweria / Trakteer</span>
-          <span id="qrisHandle">saweria.co/rebahanbyte</span>
-        </div>
+  <!-- BOTTOM 2-COLUMN: FAQ + DONASI -->
+  <section class="section wrap bottom-grid" id="faq">
+    <div>
+      <div class="section-head">
+        <h2 data-i18n="q.t">Pertanyaan umum</h2>
       </div>
+      <div class="faq-list">
+        <details>
+          <summary data-i18n="q.1">Apakah Rebahan Byte Apps benar-benar gratis?</summary>
+          <p data-i18n="q.1a">Ya. Aplikasi ini dirilis dengan lisensi MIT, tanpa iklan, tanpa langganan, dan tanpa fitur berbayar tersembunyi.</p>
+        </details>
+        <details>
+          <summary data-i18n="q.2">Kenapa Windows SmartScreen muncul saat pertama dibuka?</summary>
+          <p data-i18n="q.2a">Sertifikat penandatanganan kode Windows membutuhkan biaya tahunan. Kode sumber terbuka di GitHub dan setiap rilis disertai SHA256SUMS.txt agar berkas bisa diverifikasi sendiri.</p>
+        </details>
+        <details>
+          <summary data-i18n="q.3">Apakah aplikasi ini mengirim data atau telemetri?</summary>
+          <p data-i18n="q.3a">Tidak. Daftar file, aplikasi terpasang, dan kondisi sistem tetap berada di PC milikmu. Pemeriksa pembaruan hanya membaca nomor versi terbaru dan bisa dimatikan di Pengaturan.</p>
+        </details>
+        <details>
+          <summary data-i18n="q.4">Seberapa ringan pemakaian RAM-nya?</summary>
+          <p data-i18n="q.4a">Dibangun native dengan Rust dan Slint, hasil uji di Windows 11 mencatat pemakaian RAM 9,8 MB sampai puncak 14,3 MB di seluruh halaman, jauh di bawah batas 30 MB.</p>
+        </details>
+        <details>
+          <summary data-i18n="q.5">Kapan Alat PDF Offline tersedia?</summary>
+          <p data-i18n="q.5a">Alat PDF Offline direncanakan hadir pada Rilis 2. Aktifkan Watch Releases di GitHub agar mendapat kabar saat rilis.</p>
+        </details>
+      </div>
+    </div>
 
-      <div class="reveal">
-        <span class="eyebrow" data-i18n="d.eye">Donasi</span>
-        <h2 style="margin:14px 0 14px" data-i18n="d.t">Traktir kopi pembuatnya.</h2>
-        <p class="lead" data-i18n="d.p">Rebahan Byte Apps dibangun secara mandiri oleh Rebahan Byte dan dibagikan gratis. Dukungan sukarela membantu pembaruan berikutnya dan pengembangan alat PDF Rilis 2.</p>
-        <ol class="donate-steps">
-          <li data-i18n="d.s1">Buka tautan Saweria atau Trakteer di bawah, atau pindai QRIS dari ponselmu.</li>
-          <li data-i18n="d.s2">Pilih nominal seikhlasnya dan tinggalkan pesan atau usulan fitur jika berkenan.</li>
-          <li data-i18n="d.s3">Selesaikan pembayaran lewat QRIS, GoPay, OVO, DANA, atau transfer bank.</li>
-        </ol>
-        <div class="cta-row" style="justify-content:flex-start">
-          <a class="btn primary sm" id="donatePrimary" href="https://saweria.co/rebahanbyte" target="_blank" rel="noopener" data-i18n="d.btn">Dukung lewat Saweria</a>
-          <a class="btn sm" id="donateSecondary" href="https://trakteer.id/rebahanbyte" target="_blank" rel="noopener" data-i18n="d.btn2">Dukung lewat Trakteer</a>
+    <div id="donasi">
+      <div class="section-head">
+        <h2 data-i18n="d.t">Dukung proyek ini</h2>
+      </div>
+      <div class="card donate-card">
+        <div class="qris-col">
+          <a class="qris-frame" id="qrisLink" href="https://saweria.co/rebahanbyte" target="_blank" rel="noopener">
+            <img id="qrisImg" src="rebahan-byte-apps/assets/donate/qris-placeholder.svg" alt="Placeholder QRIS dukungan Rebahan Byte" width="600" height="600" loading="lazy" />
+          </a>
+          <div class="qris-meta">
+            <span id="qrisHandle">saweria.co/rebahanbyte</span>
+          </div>
         </div>
-        <p class="donate-note" id="donatePlaceholderNote" data-i18n="d.placeholderNote">Tautan donasi placeholder aktif. Ubah konfigurasi donate di rebahan-byte-apps/config.js saat sudah siap.</p>
+
+        <div class="donate-copy">
+          <h3 data-i18n="d.h3">Traktir kopi pembuatnya</h3>
+          <p data-i18n="d.p">Dibangun mandiri dan dibagikan gratis. Dukungan sukarela membantu pengembangan pembaruan dan Alat PDF Rilis 2.</p>
+          <div class="cta-row">
+            <a class="btn primary sm" id="donatePrimary" href="https://saweria.co/rebahanbyte" target="_blank" rel="noopener" data-i18n="d.btn">Saweria</a>
+            <a class="btn sm" id="donateSecondary" href="https://trakteer.id/rebahanbyte" target="_blank" rel="noopener" data-i18n="d.btn2">Trakteer</a>
+          </div>
+          <p class="donate-note" id="donatePlaceholderNote" data-i18n="d.placeholderNote">Tautan donasi placeholder aktif. Ubah konfigurasi donate di config.js saat siap.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -462,9 +362,9 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="shared/site-utils.js"></script>
-<script src="rebahan-byte-apps/config.js"></script>
-<script src="rebahan-byte-apps/i18n-en.js"></script>
-<script src="rebahan-byte-apps/page.js"></script>
+<script src="shared/site-utils.js?v=0.2.0"></script>
+<script src="rebahan-byte-apps/config.js?v=0.2.0"></script>
+<script src="rebahan-byte-apps/i18n-en.js?v=0.2.0"></script>
+<script src="rebahan-byte-apps/page.js?v=0.2.0"></script>
 </body>
 </html>
