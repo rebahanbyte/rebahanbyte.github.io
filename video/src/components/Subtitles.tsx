@@ -35,12 +35,18 @@ const CaptionPageView: React.FC<{
     extrapolateRight: "clamp",
     easing: Easing.bezier(0.16, 1, 0.3, 1),
   });
-  const fade = interpolate(
+  const fadeIn = interpolate(frame, [0, 5], [0, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+  });
+  const fadeOutStart = Math.max(0, durationInFrames - 4);
+  const fadeOut = interpolate(
     frame,
-    [0, 5, Math.max(6, durationInFrames - 4), durationInFrames],
-    [0, 1, 1, 0.2],
+    [fadeOutStart, Math.max(fadeOutStart + 1, durationInFrames)],
+    [1, 0.2],
     { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
   );
+  const fade = fadeIn * fadeOut;
 
   if (variant === "web") {
     return (

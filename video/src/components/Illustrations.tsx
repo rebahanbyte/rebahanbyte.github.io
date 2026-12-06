@@ -933,8 +933,8 @@ export const Scene3Illustration: React.FC<{ ramVal: number }> = ({ ramVal }) => 
   const featherY = Math.sin(frame * 0.1) * 10;
   const featherRot = Math.sin(frame * 0.08) * 12;
 
-  // Gauge needle angle from +55deg (heavy red) down to -55deg (light emerald)
-  const gaugeAngle = interpolate(ramVal, [104.8, 13.2], [58, -58], {
+  // Gauge needle angle from +58deg (heavy red) down to -58deg (light emerald)
+  const gaugeAngle = interpolate(ramVal, [13.2, 104.8], [-58, 58], {
     extrapolateLeft: "clamp",
     extrapolateRight: "clamp",
   });

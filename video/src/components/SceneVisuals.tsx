@@ -174,10 +174,14 @@ export const Scene2Dilema: React.FC<SceneProps> = ({
   const { fps } = useVideoConfig();
   const isSocial = variant === "social";
 
-  const sweepStart = Math.max(Math.round(2.4 * fps), durationFrames - 30);
+  const sweepStart = Math.min(
+    Math.max(Math.round(2.4 * fps), durationFrames - 30),
+    Math.max(10, durationFrames - 16),
+  );
+  const sweepEnd = Math.max(sweepStart + 10, durationFrames - 4);
   const sweepProgress = interpolate(
     frame,
-    [sweepStart, durationFrames - 4],
+    [sweepStart, sweepEnd],
     [0, 1],
     {
       extrapolateLeft: "clamp",
