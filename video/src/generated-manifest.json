@@ -1,0 +1,47 @@
+{
+  "bgmFile": null,
+  "scenes": [
+    {
+      "id": "scene-01",
+      "audioFile": null,
+      "durationSec": 6.2,
+      "subtitleText": "Lagi fokus kerja di kantor, nongkrong di kafe, atau santai di rumah... eh, laptop Windows tiba-tiba lemot parah.",
+      "words": []
+    },
+    {
+      "id": "scene-02",
+      "audioFile": null,
+      "durationSec": 8.4,
+      "subtitleText": "Aplikasi pembersih PC di internet memang jutaan. Tapi kebanyakan penuh iklan, ujung-ujungnya berbayar, atau bikin malas cari bajakan yang rawan virus.",
+      "words": []
+    },
+    {
+      "id": "scene-03",
+      "audioFile": null,
+      "durationSec": 6.8,
+      "subtitleText": "Dari keresahan itu, lahirlah Rebahan Byte Apps. Gratis, open source, dan cuma pakai 10-14 MB RAM.",
+      "words": []
+    },
+    {
+      "id": "scene-04",
+      "audioFile": null,
+      "durationSec": 10.2,
+      "subtitleText": "Pantau sistem langsung, bersihkan sampah & cache browser tanpa sentuh login atau sandi, sampai rapikan Recycle Bin dan uninstall program dalam satu jendela.",
+      "words": []
+    },
+    {
+      "id": "scene-05",
+      "audioFile": null,
+      "durationSec": 7.4,
+      "subtitleText": "Bekerja offline, tanpa iklan, tanpa akun. Di Rilis 2 nanti, hadir juga Alat PDF Offline tanpa unggah dokumen ke internet.",
+      "words": []
+    },
+    {
+      "id": "scene-06",
+      "audioFile": null,
+      "durationSec": 5.4,
+      "subtitleText": "Rawat PC Windows dengan tenang dan ringan. Unduh gratis di rebahanbyte.github.io.",
+      "words": []
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "id": "scene-01",
+    "spokenText": "Lagi fokus kerja di kantor, nongkrong di kafe, atau santai di rumah... eh, laptop Windows tiba-tiba lemot parah.",
+    "subtitleText": "Lagi fokus kerja di kantor, nongkrong di kafe, atau santai di rumah... eh, laptop Windows tiba-tiba lemot parah.",
+    "defaultDurationSec": 6.2
+  },
+  {
+    "id": "scene-02",
+    "spokenText": "Aplikasi pembersih PC di internet memang jutaan. Tapi kebanyakan penuh iklan, ujung-ujungnya berbayar, atau bikin malas karena harus cari bajakan yang rawan virus.",
+    "subtitleText": "Aplikasi pembersih PC di internet memang jutaan. Tapi kebanyakan penuh iklan, ujung-ujungnya berbayar, atau bikin malas cari bajakan yang rawan virus.",
+    "defaultDurationSec": 8.4
+  },
+  {
+    "id": "scene-03",
+    "spokenText": "Dari keresahan itu, lahirlah Rebahan Byte Apps. Gratis, open source, dan cuma pakai sepuluh sampai empat belas megabyte RAM.",
+    "subtitleText": "Dari keresahan itu, lahirlah Rebahan Byte Apps. Gratis, open source, dan cuma pakai 10-14 MB RAM.",
+    "defaultDurationSec": 6.8
+  },
+  {
+    "id": "scene-04",
+    "spokenText": "Pantau sistem secara langsung, bersihkan file sampah dan cache browser tanpa menyentuh login atau password, sampai rapikan Recycle Bin dan uninstall program, semua dalam satu jendela.",
+    "subtitleText": "Pantau sistem langsung, bersihkan sampah & cache browser tanpa sentuh login atau sandi, sampai rapikan Recycle Bin dan uninstall program dalam satu jendela.",
+    "defaultDurationSec": 10.2
+  },
+  {
+    "id": "scene-05",
+    "spokenText": "Bekerja offline, tanpa iklan, tanpa akun. Dan di Rilis Dua nanti, hadir juga Alat PDF Offline, tanpa perlu unggah dokumen kantor ke internet.",
+    "subtitleText": "Bekerja offline, tanpa iklan, tanpa akun. Di Rilis 2 nanti, hadir juga Alat PDF Offline tanpa unggah dokumen ke internet.",
+    "defaultDurationSec": 7.4
+  },
+  {
+    "id": "scene-06",
+    "spokenText": "Rawat PC Windows kamu dengan tenang dan ringan. Unduh gratis sekarang di rebahan byte dot github dot io.",
+    "subtitleText": "Rawat PC Windows dengan tenang dan ringan. Unduh gratis di rebahanbyte.github.io.",
+    "defaultDurationSec": 5.4
+  }
+]

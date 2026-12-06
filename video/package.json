@@ -1,0 +1,25 @@
+{
+  "name": "rebahan-byte-video",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Remotion video studio for Rebahan Byte Apps (16:9 web demo & 9:16 social promo)",
+  "scripts": {
+    "generate-audio": "node scripts/generate-audio.mjs",
+    "typecheck": "tsc --noEmit",
+    "render:web": "remotion render src/index.ts DemoWeb16x9 out/demo-web-16x9.mp4 --codec=h264 --crf=20 --pixel-format=yuv420p",
+    "render:poster": "remotion still src/index.ts DemoWeb16x9 out/poster.jpg --frame=420 --image-format=jpeg --jpeg-quality=88",
+    "render:social": "remotion render src/index.ts PromoSosmed9x16 out/promo-sosmed-9x16.mp4 --codec=h264 --crf=20 --pixel-format=yuv420p"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.290",
+    "@remotion/google-fonts": "4.0.290",
+    "@remotion/transitions": "4.0.290",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.290"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.1",
+    "typescript": "5.7.3"
+  }
+}

@@ -1,0 +1,90 @@
+name: Render Promo & Demo Videos
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish_web_demo:
+        description: "Pasang otomatis demo-web-16x9.mp4 & poster.jpg ke situs rebahanbyte.github.io"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    name: Render 16:9 Web Demo & 9:16 Social Promo
+    runs-on: ubuntu-latest
+    environment: ELEVENLABS_API_KEY
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install Remotion dependencies
+        working-directory: video
+        run: npm install --no-audit --no-fund
+
+      - name: Ensure Remotion headless browser
+        working-directory: video
+        run: npx remotion browser ensure
+
+      - name: Generate ElevenLabs voiceovers, timestamps, and warm ambient BGM
+        working-directory: video
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
+          ELEVENLABS_VOICE_ID: ${{ secrets.ELEVENLABS_VOICE_ID }}
+        run: npm run generate-audio
+
+      - name: Typecheck Remotion project
+        working-directory: video
+        run: npm run typecheck
+
+      - name: Render 16:9 Web Demo (1920x1080)
+        working-directory: video
+        run: npx remotion render src/index.ts DemoWeb16x9 out/demo-web-16x9.mp4 --codec=h264 --crf=21 --pixel-format=yuv420p --concurrency=2
+
+      - name: Render 16:9 Video Poster
+        working-directory: video
+        run: npx remotion still src/index.ts DemoWeb16x9 out/poster.jpg --frame=450 --image-format=jpeg --jpeg-quality=88
+
+      - name: Render 9:16 Social Promo (1080x1920)
+        working-directory: video
+        run: npx remotion render src/index.ts PromoSosmed9x16 out/promo-sosmed-9x16.mp4 --codec=h264 --crf=20 --pixel-format=yuv420p --concurrency=2
+
+      - name: Upload rendered videos as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: rebahan-byte-videos
+          path: |
+            video/out/demo-web-16x9.mp4
+            video/out/promo-sosmed-9x16.mp4
+            video/out/poster.jpg
+          retention-days: 14
+
+      - name: Publish 16:9 web demo to rebahanbyte.github.io (optional)
+        if: ${{ inputs.publish_web_demo }}
+        run: |
+          mkdir -p rebahan-byte-apps/assets/video
+          cp video/out/demo-web-16x9.mp4 rebahan-byte-apps/assets/video/demo.mp4
+          cp video/out/poster.jpg rebahan-byte-apps/assets/video/poster.jpg
+          node -e '
+            const fs = require("node:fs");
+            const p = "rebahan-byte-apps/config.js";
+            let txt = fs.readFileSync(p, "utf8");
+            txt = txt.replace(/videoSrc:\s*"[^"]*"/, "videoSrc: \"rebahan-byte-apps/assets/video/demo.mp4\"");
+            txt = txt.replace(/posterSrc:\s*"[^"]*"/, "posterSrc: \"rebahan-byte-apps/assets/video/poster.jpg\"");
+            fs.writeFileSync(p, txt, "utf8");
+          '
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add rebahan-byte-apps/assets/video/demo.mp4 rebahan-byte-apps/assets/video/poster.jpg rebahan-byte-apps/config.js
+          if ! git diff --cached --quiet; then
+            git commit -m "feat: publish rendered 16:9 demo video to site"
+            git push origin HEAD:main
+          fi
