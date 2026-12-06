@@ -1,13 +1,10 @@
 import React from "react";
-import {
-  AbsoluteFill,
-  Audio,
-  interpolate,
-  staticFile,
-  useVideoConfig,
-} from "remotion";
+import { AbsoluteFill, interpolate, staticFile, useVideoConfig } from "remotion";
+import { Audio } from "@remotion/media";
 import { TransitionSeries, linearTiming } from "@remotion/transitions";
 import { fade } from "@remotion/transitions/fade";
+import { slide } from "@remotion/transitions/slide";
+import { wipe } from "@remotion/transitions/wipe";
 import type { AudioManifest, SceneManifestEntry } from "./scenes";
 import {
   Scene1Keresahan,
@@ -18,9 +15,9 @@ import {
   Scene6Outro,
   type SceneProps,
 } from "./components/SceneVisuals";
-import { Subtitles } from "./components/Subtitles";
+import { GlobalCaptions } from "./components/Subtitles";
 
-export const TRANSITION_FRAMES = 12;
+export const TRANSITION_FRAMES = 14;
 
 export type RebahanVideoProps = {
   variant: "web" | "social";
@@ -36,17 +33,61 @@ const SCENE_COMPONENTS: Record<string, React.FC<SceneProps>> = {
   "scene-06": Scene6Outro,
 };
 
-export function sceneDurationFrames(entry: SceneManifestEntry, fps: number): number {
+/**
+ * Base audio duration of each scene in frames.
+ * Because TransitionSeries overlaps adjacent scenes by TRANSITION_FRAMES,
+ * we add TRANSITION_FRAMES to every non-final sequence so each scene starts
+ * at its EXACT continuous-voiceover timestamp with 0 ms drift!
+ */
+export function baseSceneFrames(entry: SceneManifestEntry, fps: number): number {
   return Math.max(Math.round(entry.durationSec * fps), 2 * fps);
 }
 
 export function totalVideoFrames(manifest: AudioManifest, fps: number): number {
   const sum = manifest.scenes.reduce(
-    (acc, entry) => acc + sceneDurationFrames(entry, fps),
+    (acc, entry) => acc + baseSceneFrames(entry, fps),
     0,
   );
-  const overlap = Math.max(0, manifest.scenes.length - 1) * TRANSITION_FRAMES;
-  return Math.max(fps, sum - overlap);
+  return Math.max(fps, sum);
+}
+
+function renderTransition(index: number) {
+  const timing = linearTiming({ durationInFrames: TRANSITION_FRAMES });
+  if (index === 0) {
+    return (
+      <TransitionSeries.Transition
+        presentation={slide({ direction: "from-right" })}
+        timing={timing}
+      />
+    );
+  }
+  if (index === 1) {
+    return (
+      <TransitionSeries.Transition
+        presentation={wipe({ direction: "from-left" })}
+        timing={timing}
+      />
+    );
+  }
+  if (index === 2) {
+    return (
+      <TransitionSeries.Transition
+        presentation={slide({ direction: "from-bottom" })}
+        timing={timing}
+      />
+    );
+  }
+  if (index === 3) {
+    return (
+      <TransitionSeries.Transition
+        presentation={wipe({ direction: "from-right" })}
+        timing={timing}
+      />
+    );
+  }
+  return (
+    <TransitionSeries.Transition presentation={fade()} timing={timing} />
+  );
 }
 
 export const RebahanVideo: React.FC<RebahanVideoProps> = ({
@@ -55,10 +96,11 @@ export const RebahanVideo: React.FC<RebahanVideoProps> = ({
 }) => {
   const { fps, durationInFrames } = useVideoConfig();
   const isCustomMp3 = manifest.bgmFile?.endsWith(".mp3") ?? false;
-  const bgmBaseVolume = isCustomMp3 ? 0.14 : 0.36;
+  const bgmBaseVolume = isCustomMp3 ? 0.14 : 0.3;
 
   return (
     <AbsoluteFill>
+      {/* Background chill lo-fi beat with smooth fade-in/out */}
       {manifest.bgmFile ? (
         <Audio
           src={staticFile(manifest.bgmFile)}
@@ -70,7 +112,10 @@ export const RebahanVideo: React.FC<RebahanVideoProps> = ({
             });
             const fadeOut = interpolate(
               f,
-              [Math.max(0, durationInFrames - Math.round(1.6 * fps)), durationInFrames],
+              [
+                Math.max(0, durationInFrames - Math.round(1.8 * fps)),
+                durationInFrames,
+              ],
               [1, 0],
               { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
             );
@@ -79,36 +124,32 @@ export const RebahanVideo: React.FC<RebahanVideoProps> = ({
         />
       ) : null}
 
+      {/* Single continuous expressive ElevenLabs voiceover track */}
+      {manifest.voiceFile ? (
+        <Audio src={staticFile(manifest.voiceFile)} volume={1} />
+      ) : null}
+
+      {/* Animated Editorial Scenes with varied TransitionSeries cuts */}
       <TransitionSeries>
         {manifest.scenes.map((entry, idx) => {
           const Comp = SCENE_COMPONENTS[entry.id] ?? Scene6Outro;
-          const durFrames = sceneDurationFrames(entry, fps);
+          const isLast = idx === manifest.scenes.length - 1;
+          const seqFrames =
+            baseSceneFrames(entry, fps) + (isLast ? 0 : TRANSITION_FRAMES);
+
           return (
             <React.Fragment key={entry.id}>
-              <TransitionSeries.Sequence durationInFrames={durFrames}>
-                <AbsoluteFill>
-                  <Comp variant={variant} durationFrames={durFrames} />
-                  {entry.audioFile ? (
-                    <Audio src={staticFile(entry.audioFile)} volume={1} />
-                  ) : null}
-                  <Subtitles
-                    variant={variant}
-                    subtitleText={entry.subtitleText}
-                    words={entry.words}
-                    durationFrames={durFrames}
-                  />
-                </AbsoluteFill>
+              <TransitionSeries.Sequence durationInFrames={seqFrames}>
+                <Comp variant={variant} durationFrames={seqFrames} />
               </TransitionSeries.Sequence>
-              {idx < manifest.scenes.length - 1 ? (
-                <TransitionSeries.Transition
-                  presentation={fade()}
-                  timing={linearTiming({ durationInFrames: TRANSITION_FRAMES })}
-                />
-              ) : null}
+              {!isLast ? renderTransition(idx) : null}
             </React.Fragment>
           );
         })}
       </TransitionSeries>
+
+      {/* Global word-highlighted @remotion/captions overlay */}
+      <GlobalCaptions variant={variant} captions={manifest.captions} />
     </AbsoluteFill>
   );
 };

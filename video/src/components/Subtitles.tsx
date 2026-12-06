@@ -1,160 +1,197 @@
-import React from "react";
-import { Easing, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
-import type { TimedWord } from "../scenes";
-import { FONT_SANS, THEME } from "../theme";
+import React, { useMemo } from "react";
+import {
+  AbsoluteFill,
+  Easing,
+  Sequence,
+  interpolate,
+  useCurrentFrame,
+  useVideoConfig,
+} from "remotion";
+import {
+  createTikTokStyleCaptions,
+  type Caption,
+  type TikTokPage,
+} from "@remotion/captions";
+import { FONT_SANS, PALETTE } from "../theme";
 
-interface SubtitlesProps {
+interface GlobalCaptionsProps {
   variant: "web" | "social";
-  subtitleText: string;
-  words: TimedWord[];
-  durationFrames: number;
+  captions: Caption[];
 }
 
-function fallbackWords(text: string, durationSec: number): TimedWord[] {
-  const list = text.trim().split(/\s+/).filter(Boolean);
-  if (list.length === 0) return [];
-  const start = 0.15;
-  const span = Math.max(0.5, durationSec - 0.55);
-  const step = span / list.length;
-  return list.map((w, i) => ({
-    text: w,
-    startSec: start + i * step,
-    endSec: start + (i + 1) * step,
-  }));
-}
-
-function chunkWords(words: TimedWord[], maxWordsPerChunk: number): TimedWord[][] {
-  const chunks: TimedWord[][] = [];
-  for (let i = 0; i < words.length; i += maxWordsPerChunk) {
-    chunks.push(words.slice(i, i + maxWordsPerChunk));
-  }
-  return chunks;
-}
-
-export const Subtitles: React.FC<SubtitlesProps> = ({
-  variant,
-  subtitleText,
-  words,
-  durationFrames,
-}) => {
+const CaptionPageView: React.FC<{
+  page: TikTokPage;
+  variant: "web" | "social";
+  durationInFrames: number;
+}> = ({ page, variant, durationInFrames }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const nowSec = frame / fps;
-  const durSec = durationFrames / fps;
 
-  const timed = words.length > 0 ? words : fallbackWords(subtitleText, durSec);
-  if (timed.length === 0) return null;
+  const currentTimeMs = (frame / fps) * 1000;
+  const absoluteTimeMs = page.startMs + currentTimeMs;
 
-  const fadeOpacity = interpolate(
+  const entryScale = interpolate(frame, [0, 7], [0.94, 1], {
+    extrapolateLeft: "clamp",
+    extrapolateRight: "clamp",
+    easing: Easing.bezier(0.16, 1, 0.3, 1),
+  });
+  const fade = interpolate(
     frame,
-    [0, 6, Math.max(7, durationFrames - 8), durationFrames],
-    [0, 1, 1, 0],
-    {
-      extrapolateLeft: "clamp",
-      extrapolateRight: "clamp",
-      easing: Easing.bezier(0.16, 1, 0.3, 1),
-    },
+    [0, 5, Math.max(6, durationInFrames - 4), durationInFrames],
+    [0, 1, 1, 0.2],
+    { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
   );
 
-  // Pick active chunk based on current timestamp
-  const chunkSize = variant === "social" ? 5 : 12;
-  const chunks = chunkWords(timed, chunkSize);
-  let activeChunkIdx = 0;
-  for (let i = 0; i < chunks.length; i++) {
-    const first = chunks[i][0];
-    if (nowSec >= first.startSec - 0.08) {
-      activeChunkIdx = i;
-    }
-  }
-  const activeChunk = chunks[activeChunkIdx] ?? chunks[0];
-
   if (variant === "web") {
-    const lineText = activeChunk.map((w) => w.text).join(" ");
     return (
-      <div
+      <AbsoluteFill
         style={{
-          position: "absolute",
-          left: 110,
-          right: 110,
-          bottom: 44,
-          display: "flex",
-          justifyContent: "center",
-          opacity: fadeOpacity,
+          justifyContent: "flex-end",
+          alignItems: "center",
+          padding: "0 120px 38px",
           pointerEvents: "none",
         }}
       >
         <div
           style={{
-            backgroundColor: "rgba(43, 39, 32, 0.90)",
-            color: THEME.bg,
+            backgroundColor: "rgba(15, 23, 42, 0.88)",
+            border: "1.5px solid rgba(255, 255, 255, 0.16)",
+            borderRadius: 18,
+            padding: "14px 30px",
+            maxWidth: 1480,
+            textAlign: "center",
             fontFamily: FONT_SANS,
             fontSize: 32,
-            fontWeight: 600,
-            lineHeight: 1.35,
-            padding: "14px 28px",
-            borderRadius: 14,
-            textAlign: "center",
-            maxWidth: 1480,
-            border: "1px solid rgba(250, 247, 242, 0.14)",
+            fontWeight: 700,
+            lineHeight: 1.32,
+            whiteSpace: "pre-wrap",
+            opacity: fade,
+            scale: `${entryScale}`,
+            boxShadow: "0 18px 42px -18px rgba(15, 23, 42, 0.45)",
           }}
         >
-          {lineText}
+          {page.tokens.map((token, idx) => {
+            const isActive =
+              token.fromMs <= absoluteTimeMs + 40 && token.toMs >= absoluteTimeMs - 40;
+            return (
+              <span
+                key={`${token.fromMs}-${idx}`}
+                style={{
+                  color: isActive ? "#38BDF8" : "#F8FAFC",
+                }}
+              >
+                {token.text}
+              </span>
+            );
+          })}
         </div>
-      </div>
+      </AbsoluteFill>
     );
   }
 
-  // Social 9:16: dynamic word-by-word highlight inside Reels/TikTok/Shorts safe area
+  // 9:16 Social Reels/TikTok/Shorts safe zone with bold punchy word highlight
   return (
-    <div
+    <AbsoluteFill
       style={{
-        position: "absolute",
-        left: 68,
-        right: 68,
-        bottom: 220,
-        display: "flex",
-        justifyContent: "center",
-        opacity: fadeOpacity,
+        justifyContent: "flex-end",
+        alignItems: "center",
+        padding: "0 64px 215px",
         pointerEvents: "none",
       }}
     >
       <div
         style={{
-          backgroundColor: "rgba(250, 247, 242, 0.95)",
-          border: `2px solid ${THEME.border}`,
-          borderRadius: 22,
-          padding: "20px 26px",
-          display: "flex",
-          flexWrap: "wrap",
-          justifyContent: "center",
-          alignItems: "center",
-          gap: "10px 12px",
+          backgroundColor: "rgba(255, 255, 255, 0.96)",
+          border: `3px solid ${PALETTE.ink}`,
+          borderRadius: 24,
+          padding: "18px 26px",
           maxWidth: 940,
-          boxShadow: "0 16px 40px -16px rgba(43, 39, 32, 0.22)",
+          textAlign: "center",
+          fontFamily: FONT_SANS,
+          fontSize: 44,
+          fontWeight: 800,
+          lineHeight: 1.25,
+          whiteSpace: "pre-wrap",
+          opacity: fade,
+          scale: `${entryScale}`,
+          boxShadow: "0 16px 36px -14px rgba(15, 23, 42, 0.28)",
         }}
       >
-        {activeChunk.map((w, idx) => {
-          const isActive = nowSec >= w.startSec - 0.04 && nowSec <= w.endSec + 0.08;
-          const isSpoken = nowSec > w.endSec + 0.08;
+        {page.tokens.map((token, idx) => {
+          const isActive =
+            token.fromMs <= absoluteTimeMs + 50 && token.toMs >= absoluteTimeMs - 40;
           return (
             <span
-              key={`${activeChunkIdx}-${idx}`}
+              key={`${token.fromMs}-${idx}`}
               style={{
-                fontFamily: FONT_SANS,
-                fontSize: 44,
-                fontWeight: isActive ? 800 : 700,
-                lineHeight: 1.2,
-                padding: isActive ? "4px 14px" : "4px 4px",
-                borderRadius: 12,
-                backgroundColor: isActive ? THEME.accent : "transparent",
-                color: isActive ? THEME.bg : isSpoken ? THEME.ink : THEME.inkMuted,
+                color: isActive ? "#FFFFFF" : PALETTE.ink,
+                backgroundColor: isActive ? "#2563EB" : "transparent",
+                borderRadius: isActive ? 10 : 0,
+                padding: isActive ? "2px 8px" : "0",
               }}
             >
-              {w.text}
+              {token.text}
             </span>
           );
         })}
       </div>
-    </div>
+    </AbsoluteFill>
+  );
+};
+
+/**
+ * Global synchronized captions overlay powered by @remotion/captions
+ * (rules/subtitles.md & rules/display-captions.md).
+ */
+export const GlobalCaptions: React.FC<GlobalCaptionsProps> = ({
+  variant,
+  captions,
+}) => {
+  const { fps, durationInFrames } = useVideoConfig();
+  const combineMs = variant === "social" ? 1350 : 2800;
+
+  const { pages } = useMemo(() => {
+    if (!captions || captions.length === 0) {
+      return { pages: [] as TikTokPage[] };
+    }
+    return createTikTokStyleCaptions({
+      captions,
+      combineTokensWithinMilliseconds: combineMs,
+    });
+  }, [captions, combineMs]);
+
+  if (pages.length === 0) {
+    return null;
+  }
+
+  return (
+    <AbsoluteFill style={{ pointerEvents: "none" }}>
+      {pages.map((page, idx) => {
+        const nextPage = pages[idx + 1] ?? null;
+        const startFrame = Math.max(0, Math.round((page.startMs / 1000) * fps));
+        const maxEnd = startFrame + Math.round(((combineMs + 900) / 1000) * fps);
+        const nextStart = nextPage
+          ? Math.round((nextPage.startMs / 1000) * fps)
+          : durationInFrames;
+        const endFrame = Math.min(durationInFrames, nextStart, maxEnd);
+        const pageDur = endFrame - startFrame;
+        if (pageDur <= 1) {
+          return null;
+        }
+        return (
+          <Sequence
+            key={`${page.startMs}-${idx}`}
+            from={startFrame}
+            durationInFrames={pageDur}
+          >
+            <CaptionPageView
+              page={page}
+              variant={variant}
+              durationInFrames={pageDur}
+            />
+          </Sequence>
+        );
+      })}
+    </AbsoluteFill>
   );
 };

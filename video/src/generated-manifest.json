@@ -1,47 +1,100 @@
 {
+  "voiceFile": null,
   "bgmFile": null,
+  "totalDurationSec": 44.8,
   "scenes": [
     {
       "id": "scene-01",
-      "audioFile": null,
-      "durationSec": 6.2,
-      "subtitleText": "Lagi fokus kerja di kantor, nongkrong di kafe, atau santai di rumah... eh, laptop Windows tiba-tiba lemot parah.",
+      "startSec": 0,
+      "durationSec": 6.4,
+      "subtitleText": "Pernah nggak sih, lagi kerja di kantor, kafe, atau di rumah... eh, laptop Windows tiba-tiba lemot banget?",
       "words": []
     },
     {
       "id": "scene-02",
-      "audioFile": null,
-      "durationSec": 8.4,
-      "subtitleText": "Aplikasi pembersih PC di internet memang jutaan. Tapi kebanyakan penuh iklan, ujung-ujungnya berbayar, atau bikin malas cari bajakan yang rawan virus.",
+      "startSec": 6.4,
+      "durationSec": 8.0,
+      "subtitleText": "Aplikasi pembersih memang jutaan. Tapi kebanyakan penuh iklan, disuruh bayar, atau bikin malas cari bajakan yang rawan virus.",
       "words": []
     },
     {
       "id": "scene-03",
-      "audioFile": null,
-      "durationSec": 6.8,
-      "subtitleText": "Dari keresahan itu, lahirlah Rebahan Byte Apps. Gratis, open source, dan cuma pakai 10-14 MB RAM.",
+      "startSec": 14.4,
+      "durationSec": 7.0,
+      "subtitleText": "Dari keresahan itu, lahirlah Rebahan Byte Apps. Gratis, open source, cuma pakai 10-14 MB RAM.",
       "words": []
     },
     {
       "id": "scene-04",
-      "audioFile": null,
-      "durationSec": 10.2,
-      "subtitleText": "Pantau sistem langsung, bersihkan sampah & cache browser tanpa sentuh login atau sandi, sampai rapikan Recycle Bin dan uninstall program dalam satu jendela.",
+      "startSec": 21.4,
+      "durationSec": 9.8,
+      "subtitleText": "Pantau performa langsung, bersihkan sampah & cache browser tanpa sentuh login, rapikan Recycle Bin & uninstall program di satu jendela.",
       "words": []
     },
     {
       "id": "scene-05",
-      "audioFile": null,
-      "durationSec": 7.4,
-      "subtitleText": "Bekerja offline, tanpa iklan, tanpa akun. Di Rilis 2 nanti, hadir juga Alat PDF Offline tanpa unggah dokumen ke internet.",
+      "startSec": 31.2,
+      "durationSec": 8.2,
+      "subtitleText": "100% offline, tanpa iklan, tanpa akun. Di Rilis 2 nanti, hadir Alat PDF Offline tanpa unggah dokumen ke internet.",
       "words": []
     },
     {
       "id": "scene-06",
-      "audioFile": null,
+      "startSec": 39.4,
       "durationSec": 5.4,
-      "subtitleText": "Rawat PC Windows dengan tenang dan ringan. Unduh gratis di rebahanbyte.github.io.",
+      "subtitleText": "Rawat komputer dengan tenang dan ringan. Unduh gratis di rebahanbyte.github.io.",
       "words": []
+    }
+  ],
+  "captions": [
+    {
+      "text": "Pernah",
+      "startMs": 200,
+      "endMs": 600,
+      "timestampMs": 400,
+      "confidence": 1
+    },
+    {
+      "text": " nggak",
+      "startMs": 600,
+      "endMs": 1000,
+      "timestampMs": 800,
+      "confidence": 1
+    },
+    {
+      "text": " sih,",
+      "startMs": 1000,
+      "endMs": 1400,
+      "timestampMs": 1200,
+      "confidence": 1
+    },
+    {
+      "text": " laptop",
+      "startMs": 1400,
+      "endMs": 1900,
+      "timestampMs": 1650,
+      "confidence": 1
+    },
+    {
+      "text": " Windows",
+      "startMs": 1900,
+      "endMs": 2500,
+      "timestampMs": 2200,
+      "confidence": 1
+    },
+    {
+      "text": " tiba-tiba",
+      "startMs": 2500,
+      "endMs": 3200,
+      "timestampMs": 2850,
+      "confidence": 1
+    },
+    {
+      "text": " lemot?",
+      "startMs": 3200,
+      "endMs": 3800,
+      "timestampMs": 3500,
+      "confidence": 1
     }
   ]
 }

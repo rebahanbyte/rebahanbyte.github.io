@@ -1,38 +1,38 @@
 [
   {
     "id": "scene-01",
-    "spokenText": "Lagi fokus kerja di kantor, nongkrong di kafe, atau santai di rumah... eh, laptop Windows tiba-tiba lemot parah.",
-    "subtitleText": "Lagi fokus kerja di kantor, nongkrong di kafe, atau santai di rumah... eh, laptop Windows tiba-tiba lemot parah.",
-    "defaultDurationSec": 6.2
+    "spokenText": "Pernah nggak sih, lagi fokus kerja di kantor, nongkrong di kafe, atau lagi santai di rumah... eh, laptop Windows tiba-tiba lemot banget?",
+    "subtitleText": "Pernah nggak sih, lagi kerja di kantor, kafe, atau di rumah... eh, laptop Windows tiba-tiba lemot banget?",
+    "defaultDurationSec": 6.4
   },
   {
     "id": "scene-02",
-    "spokenText": "Aplikasi pembersih PC di internet memang jutaan. Tapi kebanyakan penuh iklan, ujung-ujungnya berbayar, atau bikin malas karena harus cari bajakan yang rawan virus.",
-    "subtitleText": "Aplikasi pembersih PC di internet memang jutaan. Tapi kebanyakan penuh iklan, ujung-ujungnya berbayar, atau bikin malas cari bajakan yang rawan virus.",
-    "defaultDurationSec": 8.4
+    "spokenText": "Aplikasi pembersih di internet memang jutaan. Tapi kebanyakan penuh iklan, ujung-ujungnya disuruh bayar, atau bikin malas karena harus cari bajakan yang rawan virus.",
+    "subtitleText": "Aplikasi pembersih memang jutaan. Tapi kebanyakan penuh iklan, disuruh bayar, atau bikin malas cari bajakan yang rawan virus.",
+    "defaultDurationSec": 8.0
   },
   {
     "id": "scene-03",
-    "spokenText": "Dari keresahan itu, lahirlah Rebahan Byte Apps. Gratis, open source, dan cuma pakai sepuluh sampai empat belas megabyte RAM.",
-    "subtitleText": "Dari keresahan itu, lahirlah Rebahan Byte Apps. Gratis, open source, dan cuma pakai 10-14 MB RAM.",
-    "defaultDurationSec": 6.8
+    "spokenText": "Dari keresahan itu, lahirlah Rebahan Byte Apps. Gratis, terbuka, dan enteng banget... cuma makan memori sepuluh sampai empat belas mega aja.",
+    "subtitleText": "Dari keresahan itu, lahirlah Rebahan Byte Apps. Gratis, open source, cuma pakai 10-14 MB RAM.",
+    "defaultDurationSec": 7.0
   },
   {
     "id": "scene-04",
-    "spokenText": "Pantau sistem secara langsung, bersihkan file sampah dan cache browser tanpa menyentuh login atau password, sampai rapikan Recycle Bin dan uninstall program, semua dalam satu jendela.",
-    "subtitleText": "Pantau sistem langsung, bersihkan sampah & cache browser tanpa sentuh login atau sandi, sampai rapikan Recycle Bin dan uninstall program dalam satu jendela.",
-    "defaultDurationSec": 10.2
+    "spokenText": "Kamu bisa pantau performa langsung, bersihin file sampah dan cache browser tanpa nyentuh login atau password, sampai rapihin Recycle Bin dan hapus program, semua di satu jendela.",
+    "subtitleText": "Pantau performa langsung, bersihkan sampah & cache browser tanpa sentuh login, rapikan Recycle Bin & uninstall program di satu jendela.",
+    "defaultDurationSec": 9.8
   },
   {
     "id": "scene-05",
-    "spokenText": "Bekerja offline, tanpa iklan, tanpa akun. Dan di Rilis Dua nanti, hadir juga Alat PDF Offline, tanpa perlu unggah dokumen kantor ke internet.",
-    "subtitleText": "Bekerja offline, tanpa iklan, tanpa akun. Di Rilis 2 nanti, hadir juga Alat PDF Offline tanpa unggah dokumen ke internet.",
-    "defaultDurationSec": 7.4
+    "spokenText": "Kerjanya langsung di perangkat, tanpa iklan, tanpa akun. Dan di rilis dua nanti, bakal hadir juga alat PDF tanpa internet, jadi dokumen kantor tetap aman di komputer kamu.",
+    "subtitleText": "100% offline, tanpa iklan, tanpa akun. Di Rilis 2 nanti, hadir Alat PDF Offline tanpa unggah dokumen ke internet.",
+    "defaultDurationSec": 8.2
   },
   {
     "id": "scene-06",
-    "spokenText": "Rawat PC Windows kamu dengan tenang dan ringan. Unduh gratis sekarang di rebahan byte dot github dot io.",
-    "subtitleText": "Rawat PC Windows dengan tenang dan ringan. Unduh gratis di rebahanbyte.github.io.",
+    "spokenText": "Rawat komputer kamu dengan tenang dan ringan. Unduh gratis sekarang di rebahan byte dot github dot io.",
+    "subtitleText": "Rawat komputer dengan tenang dan ringan. Unduh gratis di rebahanbyte.github.io.",
     "defaultDurationSec": 5.4
   }
 ]

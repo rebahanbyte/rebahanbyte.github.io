@@ -1,8 +1,10 @@
 #!/usr/bin/env node
 /**
- * Prepares all static assets, generates ElevenLabs voiceover MP3s with
- * word-level timestamps, and synthesizes a warm royalty-free ambient BGM
- * (unless a custom public/audio/bgm.mp3 is provided).
+ * Generates ONE continuous, expressive ElevenLabs voiceover track with exact
+ * character-level alignment (eliminating robotic per-scene restarts), builds
+ * exact scene cut slices AND standard @remotion/captions JSON, synthesizes a
+ * warm 82 BPM lo-fi chill beat WAV (unless custom public/audio/bgm.mp3 exists),
+ * and copies site assets into public/assets/.
  */
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
@@ -44,88 +46,132 @@ function copySiteAssets() {
 }
 
 /**
- * Generates a gentle, warm, royalty-free lo-fi Rhodes chord pad (stereo WAV).
- * Chord progression: Fmaj7 -> Cmaj7 -> Dm7 -> Bbmaj7 (calm, cozy workspace vibe).
+ * Generates an upbeat, bright warm chill lo-fi beat (88 BPM):
+ * - Crisp electric piano chords (Fmaj9 -> G6 -> Em7 -> Am9) — bright & optimistic
+ * - Smooth rounded bassline
+ * - Soft tight kick & gentle shaker groove
  */
-function generateWarmAmbientWav(outPath, durationSec = 60) {
-  const sampleRate = 44100;
-  const numChannels = 2;
-  const totalSamples = Math.floor(sampleRate * durationSec);
-  const dataSize = totalSamples * numChannels * 2;
+function generateBrightChillBeatWav(outPath, durationSec = 75) {
+  const sr = 44100;
+  const ch = 2;
+  const totalSamples = Math.floor(sr * durationSec);
+  const dataSize = totalSamples * ch * 2;
   const buf = Buffer.alloc(44 + dataSize);
 
-  // RIFF/WAV header
   buf.write("RIFF", 0);
   buf.writeUInt32LE(36 + dataSize, 4);
   buf.write("WAVE", 8);
   buf.write("fmt ", 12);
   buf.writeUInt32LE(16, 16);
-  buf.writeUInt16LE(1, 20); // PCM
-  buf.writeUInt16LE(numChannels, 22);
-  buf.writeUInt32LE(sampleRate, 24);
-  buf.writeUInt32LE(sampleRate * numChannels * 2, 28);
-  buf.writeUInt16LE(numChannels * 2, 32);
+  buf.writeUInt16LE(1, 20);
+  buf.writeUInt16LE(ch, 22);
+  buf.writeUInt32LE(sr, 24);
+  buf.writeUInt32LE(sr * ch * 2, 28);
+  buf.writeUInt16LE(ch * 2, 32);
   buf.writeUInt16LE(16, 34);
   buf.write("data", 36);
   buf.writeUInt32LE(dataSize, 40);
 
-  // Warm electric-piano chord voicings (Hz)
+  const bpm = 88;
+  const beatSec = 60 / bpm;
+  const barSec = beatSec * 4;
+
+  // Bright uplifting progression (Hz): Fmaj9 -> G6 -> Em7 -> Am9
   const chords = [
-    [174.61, 220.0, 261.63, 329.63, 392.0], // Fmaj9
-    [130.81, 196.0, 246.94, 293.66, 329.63], // Cmaj9
-    [146.83, 220.0, 261.63, 329.63, 349.23], // Dm9
-    [116.54, 174.61, 220.0, 261.63, 293.66], // Bbmaj9
+    { bass: 87.31, notes: [174.61, 220.0, 261.63, 329.63, 392.0] },
+    { bass: 98.0, notes: [196.0, 246.94, 293.66, 329.63, 440.0] },
+    { bass: 82.41, notes: [164.81, 196.0, 246.94, 293.66, 392.0] },
+    { bass: 110.0, notes: [220.0, 261.63, 329.63, 392.0, 493.88] },
   ];
-  const barSec = 3.2;
-  const pulseSec = barSec / 2;
+
+  let seed = 4242;
+  const rand = () => {
+    seed = (seed * 1664525 + 1013904223) >>> 0;
+    return (seed / 0xffffffff) * 2 - 1;
+  };
 
   let offset = 44;
+  let lpNoise = 0;
+
   for (let i = 0; i < totalSamples; i++) {
-    const t = i / sampleRate;
-    const chordIdx = Math.floor(t / barSec) % chords.length;
+    const t = i / sr;
+    const barIdx = Math.floor(t / barSec) % chords.length;
     const localBar = t % barSec;
-    const chord = chords[chordIdx];
+    const beatPos = (t / beatSec) % 4;
+    const localBeat = t % beatSec;
+    const halfBeat = t % (beatSec / 2);
+    const c = chords[barIdx];
 
-    // Smooth attack and soft sustain envelope per chord change
-    const attack = Math.min(1, localBar / 0.24);
-    const release = Math.min(1, Math.max(0, (barSec - localBar) / 0.35));
-    const chordEnv = attack * release;
-
-    // Subtle soft Rhodes bell pluck twice per bar
-    const pulseT = t % pulseSec;
-    const pluck = Math.exp(-pulseT * 2.4) * 0.32 + 0.68;
-
-    let sampleL = 0;
-    let sampleR = 0;
-    for (let n = 0; n < chord.length; n++) {
-      const f = chord[n];
+    // 1. Bright Rhodes keys with subtle stereo spread
+    const chordAttack = Math.min(1, localBar / 0.09);
+    const chordRelease = Math.min(1, Math.max(0, (barSec - localBar) / 0.24));
+    const chordDecay = 0.52 + 0.48 * Math.exp(-localBar * 0.8);
+    const tremolo = 0.93 + 0.07 * Math.sin(2 * Math.PI * 3.8 * t);
+    let padL = 0;
+    let padR = 0;
+    for (let n = 0; n < c.notes.length; n++) {
+      const f = c.notes[n];
       const w = 2 * Math.PI * f * t;
-      // Fundamental + soft warm 2nd harmonic
-      const tone =
-        Math.sin(w) * 0.78 +
-        Math.sin(w * 2) * 0.14 * Math.exp(-pulseT * 3.5) +
-        Math.sin(w * 0.5) * (n === 0 ? 0.25 : 0);
-      // Gentle stereo spread across chord tones
-      const pan = n / Math.max(1, chord.length - 1);
-      sampleL += tone * (1 - pan * 0.32);
-      sampleR += tone * (0.68 + pan * 0.32);
+      const bell = Math.exp(-localBar * 4.8) * 0.2;
+      const voice = Math.sin(w) * 0.72 + Math.sin(w * 2) * bell;
+      const pan = n / Math.max(1, c.notes.length - 1);
+      padL += voice * (1 - pan * 0.34);
+      padR += voice * (0.66 + pan * 0.34);
+    }
+    const padEnv = chordAttack * chordRelease * chordDecay * tremolo * 0.082;
+    padL *= padEnv;
+    padR *= padEnv;
+
+    // 2. Plucky marimba/sparkle arpeggio note on offbeats
+    const arpIdx = Math.floor(beatPos * 2) % c.notes.length;
+    const arpFreq = c.notes[arpIdx] * 2;
+    const arpEnv = Math.exp(-halfBeat * 14) * 0.032;
+    const arp = Math.sin(2 * Math.PI * arpFreq * t) * arpEnv;
+
+    // 3. Smooth bassline
+    const bassEnv =
+      Math.exp(-localBar * 1.45) * 0.8 +
+      (beatPos >= 2.5 ? Math.exp(-(localBar - 2.5 * beatSec) * 2.1) * 0.55 : 0);
+    const bass = Math.sin(2 * Math.PI * c.bass * t) * bassEnv * 0.125;
+
+    // 4. Soft tight kick on beats 0 and 2.5
+    let kick = 0;
+    const kickTrig =
+      beatPos < 0.22
+        ? localBeat
+        : beatPos >= 2.5 && beatPos < 2.72
+          ? localBar - 2.5 * beatSec
+          : -1;
+    if (kickTrig >= 0 && kickTrig < 0.16) {
+      const freq = 55 + 90 * Math.exp(-kickTrig * 28);
+      kick = Math.sin(2 * Math.PI * freq * kickTrig) * Math.exp(-kickTrig * 19) * 0.2;
     }
 
-    // Soft master gain + global fade-in/out
-    const globalIn = Math.min(1, t / 1.2);
-    const globalOut = Math.min(1, Math.max(0, (durationSec - t) / 2.0));
-    const gain = 0.085 * chordEnv * pluck * globalIn * globalOut;
+    // 5. Soft brushed shaker & gentle rim click
+    const rawN = rand();
+    lpNoise = lpNoise * 0.7 + rawN * 0.3;
+    const shakerEnv = Math.exp(-halfBeat * 30) * 0.022;
+    const snareTrig =
+      beatPos >= 1 && beatPos < 1.14
+        ? localBar - beatSec
+        : beatPos >= 3 && beatPos < 3.14
+          ? localBar - 3 * beatSec
+          : -1;
+    const rim = snareTrig >= 0 ? lpNoise * Math.exp(-snareTrig * 34) * 0.06 : 0;
+    const perc = lpNoise * shakerEnv + rim;
 
-    const l = Math.max(-1, Math.min(1, sampleL * gain));
-    const r = Math.max(-1, Math.min(1, sampleR * gain));
+    const gIn = Math.min(1, t / 0.7);
+    const gOut = Math.min(1, Math.max(0, (durationSec - t) / 1.8));
+    const mixL = (padL + arp * 0.8 + bass + kick + perc * 0.9) * gIn * gOut;
+    const mixR = (padR + arp * 1.2 + bass + kick + perc * 1.1) * gIn * gOut;
 
-    buf.writeInt16LE(Math.round(l * 32767), offset);
-    buf.writeInt16LE(Math.round(r * 32767), offset + 2);
+    buf.writeInt16LE(Math.round(Math.max(-1, Math.min(1, mixL)) * 32767), offset);
+    buf.writeInt16LE(Math.round(Math.max(-1, Math.min(1, mixR)) * 32767), offset + 2);
     offset += 4;
   }
 
   fs.writeFileSync(outPath, buf);
-  console.log(`Generated warm ambient BGM: ${outPath} (${(buf.length / 1024 / 1024).toFixed(2)} MB)`);
+  console.log(`Generated bright chill BGM: ${outPath} (${(buf.length / 1024 / 1024).toFixed(2)} MB)`);
 }
 
 function probeDurationSec(filePath) {
@@ -144,53 +190,136 @@ function probeDurationSec(filePath) {
       { encoding: "utf8" },
     ).trim();
     const val = Number.parseFloat(out);
-    if (Number.isFinite(val) && val > 0.2) return val;
+    if (Number.isFinite(val) && val > 0.5) return val;
   } catch {
-    // ffprobe optional; fall back to alignment timestamps
+    // fallback below
   }
   return null;
 }
 
 /**
- * Aligns clean subtitle display words across the actual spoken time window
- * returned by ElevenLabs character alignment (or evenly across duration).
+ * Distributes display words across [relStart, relEnd] proportionally to word length.
  */
-function buildDisplayWordTimings(subtitleText, alignment, audioDurSec) {
-  const displayWords = subtitleText.trim().split(/\s+/).filter(Boolean);
-  if (displayWords.length === 0) return [];
-
-  let speechStart = 0.15;
-  let speechEnd = Math.max(0.6, audioDurSec - 0.3);
-
-  if (
-    alignment &&
-    Array.isArray(alignment.character_start_times_seconds) &&
-    Array.isArray(alignment.character_end_times_seconds) &&
-    alignment.character_start_times_seconds.length > 0
-  ) {
-    const starts = alignment.character_start_times_seconds;
-    const ends = alignment.character_end_times_seconds;
-    speechStart = Math.max(0, starts[0] ?? 0);
-    speechEnd = Math.max(speechStart + 0.4, ends[ends.length - 1] ?? speechEnd);
-  }
-
-  // Weight each display word slightly by character length for natural pacing.
-  const weights = displayWords.map((w) => Math.max(2, w.replace(/[^\p{L}\p{N}]/gu, "").length));
+function buildSceneWords(subtitleText, relStart, relEnd) {
+  const words = subtitleText.trim().split(/\s+/).filter(Boolean);
+  if (words.length === 0) return [];
+  const weights = words.map((w) => Math.max(2, w.replace(/[^\p{L}\p{N}]/gu, "").length));
   const totalW = weights.reduce((a, b) => a + b, 0);
-  const span = Math.max(0.4, speechEnd - speechStart);
-
-  let cursor = speechStart;
-  return displayWords.map((text, idx) => {
-    const dur = (weights[idx] / totalW) * span;
-    const startSec = Number(cursor.toFixed(3));
-    cursor += dur;
-    const endSec = Number(cursor.toFixed(3));
+  const span = Math.max(0.4, relEnd - relStart);
+  let cur = relStart;
+  return words.map((text, i) => {
+    const dur = (weights[i] / totalW) * span;
+    const startSec = Number(cur.toFixed(3));
+    cur += dur;
+    const endSec = Number(cur.toFixed(3));
     return { text, startSec, endSec };
   });
 }
 
-async function generateElevenLabsScene(scene, apiKey, voiceId) {
+/**
+ * Converts per-scene relative TimedWords into a flat @remotion/captions Caption[]
+ * array with leading spaces (per rules/display-captions.md whitespace preservation).
+ */
+function buildRemotionCaptions(scenes) {
+  const captions = [];
+  for (const sc of scenes) {
+    for (const w of sc.words) {
+      const startMs = Math.round((sc.startSec + w.startSec) * 1000);
+      const endMs = Math.max(startMs + 80, Math.round((sc.startSec + w.endSec) * 1000));
+      captions.push({
+        text: captions.length === 0 ? w.text : ` ${w.text}`,
+        startMs,
+        endMs,
+        timestampMs: Math.round((startMs + endMs) / 2),
+        confidence: 1,
+      });
+    }
+  }
+  return captions;
+}
+
+function computeContinuousSceneSlices(scenes, fullSpoken, alignment, totalAudioSec) {
+  const starts = alignment?.character_start_times_seconds;
+  const ends = alignment?.character_end_times_seconds;
+  const hasAlign =
+    Array.isArray(starts) &&
+    Array.isArray(ends) &&
+    starts.length > 0 &&
+    starts.length === ends.length;
+
+  const charSpans = [];
+  let searchFrom = 0;
+  for (const sc of scenes) {
+    const idx = fullSpoken.indexOf(sc.spokenText, searchFrom);
+    const startChar = idx >= 0 ? idx : searchFrom;
+    const endChar = Math.min(fullSpoken.length - 1, startChar + sc.spokenText.length - 1);
+    charSpans.push({ startChar, endChar });
+    searchFrom = endChar + 1;
+  }
+
+  const slices = [];
+  let prevCut = 0;
+
+  for (let i = 0; i < scenes.length; i++) {
+    const sc = scenes[i];
+    const { startChar, endChar } = charSpans[i];
+
+    let speechStartAbs;
+    let speechEndAbs;
+
+    if (hasAlign) {
+      const sIdx = Math.min(starts.length - 1, Math.max(0, startChar));
+      const eIdx = Math.min(ends.length - 1, Math.max(sIdx, endChar));
+      speechStartAbs = starts[sIdx] ?? prevCut;
+      speechEndAbs = ends[eIdx] ?? speechStartAbs + sc.defaultDurationSec;
+    } else {
+      const totalChars = Math.max(1, fullSpoken.length);
+      speechStartAbs = (startChar / totalChars) * totalAudioSec;
+      speechEndAbs = ((endChar + 1) / totalChars) * totalAudioSec;
+    }
+
+    const startSec = i === 0 ? 0 : prevCut;
+    let endSec;
+    if (i < scenes.length - 1 && hasAlign) {
+      const nextStartChar = charSpans[i + 1].startChar;
+      const nextIdx = Math.min(starts.length - 1, Math.max(0, nextStartChar));
+      const nextSpeechStart = starts[nextIdx] ?? speechEndAbs + 0.25;
+      endSec = Math.max(speechEndAbs + 0.08, (speechEndAbs + nextSpeechStart) / 2);
+    } else if (i === scenes.length - 1) {
+      endSec = Math.max(totalAudioSec + 1.0, speechEndAbs + 1.35);
+    } else {
+      endSec = speechEndAbs + 0.15;
+    }
+
+    const durationSec = Number(Math.max(2.0, endSec - startSec).toFixed(3));
+    const relSpeechStart = Math.max(0.05, speechStartAbs - startSec);
+    const relSpeechEnd = Math.min(
+      durationSec - 0.1,
+      Math.max(relSpeechStart + 0.5, speechEndAbs - startSec),
+    );
+
+    slices.push({
+      id: sc.id,
+      startSec: Number(startSec.toFixed(3)),
+      durationSec,
+      subtitleText: sc.subtitleText,
+      words: buildSceneWords(sc.subtitleText, relSpeechStart, relSpeechEnd),
+    });
+
+    prevCut = startSec + durationSec;
+  }
+
+  return {
+    totalDurationSec: Number(prevCut.toFixed(3)),
+    scenes: slices,
+    captions: buildRemotionCaptions(slices),
+  };
+}
+
+async function generateSingleTrackElevenLabs(apiKey, voiceId) {
+  const fullSpoken = SCENES.map((s) => s.spokenText).join("\n\n");
   const url = `https://api.elevenlabs.io/v1/text-to-speech/${encodeURIComponent(voiceId)}/with-timestamps`;
+
   const res = await fetch(url, {
     method: "POST",
     headers: {
@@ -199,12 +328,12 @@ async function generateElevenLabsScene(scene, apiKey, voiceId) {
       Accept: "application/json",
     },
     body: JSON.stringify({
-      text: scene.spokenText,
+      text: fullSpoken,
       model_id: "eleven_multilingual_v2",
       voice_settings: {
-        stability: 0.5,
-        similarity_boost: 0.75,
-        style: 0.28,
+        stability: 0.32,
+        similarity_boost: 0.78,
+        style: 0.58,
         use_speaker_boost: true,
       },
     }),
@@ -212,15 +341,15 @@ async function generateElevenLabsScene(scene, apiKey, voiceId) {
 
   if (!res.ok) {
     const body = await res.text().catch(() => "");
-    throw new Error(`ElevenLabs failed for ${scene.id} (HTTP ${res.status}): ${body.slice(0, 300)}`);
+    throw new Error(`ElevenLabs failed (HTTP ${res.status}): ${body.slice(0, 400)}`);
   }
 
   const data = await res.json();
   if (!data.audio_base64) {
-    throw new Error(`ElevenLabs returned no audio_base64 for ${scene.id}`);
+    throw new Error("ElevenLabs returned no audio_base64");
   }
 
-  const mp3Path = path.join(VOICE_DIR, `${scene.id}.mp3`);
+  const mp3Path = path.join(VOICE_DIR, "full-narration.mp3");
   fs.writeFileSync(mp3Path, Buffer.from(data.audio_base64, "base64"));
 
   const alignment = data.alignment || data.normalized_alignment || null;
@@ -230,19 +359,18 @@ async function generateElevenLabsScene(scene, apiKey, voiceId) {
       : null;
 
   const probed = probeDurationSec(mp3Path);
-  const baseAudioSec = probed ?? alignEnd ?? scene.defaultDurationSec;
-  // Add a short breathing pause after each line for smooth visual pacing.
-  const durationSec = Number((baseAudioSec + 0.55).toFixed(2));
-  const words = buildDisplayWordTimings(scene.subtitleText, alignment, baseAudioSec);
+  const totalAudioSec =
+    probed ?? alignEnd ?? SCENES.reduce((a, s) => a + s.defaultDurationSec, 0);
 
-  console.log(`Generated ${scene.id}.mp3 (${baseAudioSec.toFixed(2)}s speech -> ${durationSec}s scene)`);
+  console.log(`Generated continuous narration MP3 (${totalAudioSec.toFixed(2)}s)`);
+  const sliced = computeContinuousSceneSlices(SCENES, fullSpoken, alignment, totalAudioSec);
+  for (const s of sliced.scenes) {
+    console.log(`  ${s.id}: start=${s.startSec}s dur=${s.durationSec}s (${s.words.length} words)`);
+  }
 
   return {
-    id: scene.id,
-    audioFile: `voiceover/${scene.id}.mp3`,
-    durationSec,
-    subtitleText: scene.subtitleText,
-    words,
+    voiceFile: "voiceover/full-narration.mp3",
+    ...sliced,
   };
 }
 
@@ -258,39 +386,50 @@ async function main() {
     console.log("Using custom BGM: public/audio/bgm.mp3");
   } else {
     const genBgm = path.join(AUDIO_DIR, "bgm.wav");
-    generateWarmAmbientWav(genBgm, 70);
+    generateBrightChillBeatWav(genBgm, 75);
     bgmFile = "audio/bgm.wav";
   }
 
   const apiKey = (process.env.ELEVENLABS_API_KEY || "").trim();
   const voiceId = (process.env.ELEVENLABS_VOICE_ID || "").trim();
 
-  const scenesOut = [];
+  let voiceResult;
   if (apiKey && voiceId) {
-    console.log(`Generating ${SCENES.length} Indonesian voiceover scenes via ElevenLabs...`);
-    for (const scene of SCENES) {
-      scenesOut.push(await generateElevenLabsScene(scene, apiKey, voiceId));
-    }
+    console.log("Generating continuous natural Indonesian voiceover via ElevenLabs...");
+    voiceResult = await generateSingleTrackElevenLabs(apiKey, voiceId);
   } else {
-    console.warn(
-      "WARNING: ELEVENLABS_API_KEY or ELEVENLABS_VOICE_ID missing. Falling back to silent timing.",
-    );
-    for (const scene of SCENES) {
-      scenesOut.push({
-        id: scene.id,
-        audioFile: null,
-        durationSec: scene.defaultDurationSec,
-        subtitleText: scene.subtitleText,
-        words: buildDisplayWordTimings(scene.subtitleText, null, scene.defaultDurationSec),
-      });
-    }
+    console.warn("WARNING: ELEVENLABS_API_KEY or ELEVENLABS_VOICE_ID missing. Using fallback timing.");
+    let cur = 0;
+    const scenes = SCENES.map((sc) => {
+      const entry = {
+        id: sc.id,
+        startSec: Number(cur.toFixed(3)),
+        durationSec: sc.defaultDurationSec,
+        subtitleText: sc.subtitleText,
+        words: buildSceneWords(sc.subtitleText, 0.2, sc.defaultDurationSec - 0.4),
+      };
+      cur += sc.defaultDurationSec;
+      return entry;
+    });
+    voiceResult = {
+      voiceFile: null,
+      totalDurationSec: Number(cur.toFixed(3)),
+      scenes,
+      captions: buildRemotionCaptions(scenes),
+    };
   }
 
-  const manifest = { bgmFile, scenes: scenesOut };
+  const manifest = {
+    voiceFile: voiceResult.voiceFile,
+    bgmFile,
+    totalDurationSec: voiceResult.totalDurationSec,
+    scenes: voiceResult.scenes,
+    captions: voiceResult.captions,
+  };
+
   const manifestPath = path.join(VIDEO_ROOT, "src", "generated-manifest.json");
   fs.writeFileSync(manifestPath, `${JSON.stringify(manifest, null, 2)}\n`, "utf8");
-  const totalSec = scenesOut.reduce((acc, s) => acc + s.durationSec, 0);
-  console.log(`Wrote manifest (${scenesOut.length} scenes, ~${totalSec.toFixed(1)}s raw total)`);
+  console.log(`Wrote manifest (total=${manifest.totalDurationSec.toFixed(2)}s, captions=${manifest.captions.length})`);
 }
 
 main().catch((err) => {

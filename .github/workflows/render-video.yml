@@ -51,7 +51,7 @@ jobs:
 
       - name: Render 16:9 Video Poster
         working-directory: video
-        run: npx remotion still src/index.ts DemoWeb16x9 out/poster.jpg --frame=450 --image-format=jpeg --jpeg-quality=88
+        run: npx remotion still src/index.ts DemoWeb16x9 out/poster.jpg --frame=510 --image-format=jpeg --jpeg-quality=88
 
       - name: Render 9:16 Social Promo (1080x1920)
         working-directory: video
