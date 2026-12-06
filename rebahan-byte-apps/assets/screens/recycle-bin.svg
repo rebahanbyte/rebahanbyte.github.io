@@ -1,24 +1,67 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
-  <rect width="1600" height="1000" fill="#faf7f2" />
-  <!-- Sidebar -->
-  <rect x="0" y="0" width="320" height="1000" fill="#f2ede3" />
-  <line x1="320" y1="0" x2="320" y2="1000" stroke="#ddd5c5" stroke-width="2" />
-  <rect x="32" y="44" width="44" height="44" rx="11" fill="#0f766e" />
-  <text x="54" y="73" text-anchor="middle" font-family="monospace" font-size="18" font-weight="700" fill="#faf7f2">RB</text>
-  <text x="90" y="64" font-family="system-ui, sans-serif" font-size="20" font-weight="700" fill="#2b2720">Rebahan Byte</text>
-  <text x="90" y="85" font-family="monospace" font-size="13" fill="#645b4e">v0.1.0 · Offline</text>
-  <rect x="42" y="196" width="18" height="18" rx="5" fill="#cfc6b5" /><text x="74" y="211" font-family="system-ui, sans-serif" font-size="18" font-weight="500" fill="#645b4e">Beranda</text><rect x="42" y="260" width="18" height="18" rx="5" fill="#cfc6b5" /><text x="74" y="275" font-family="system-ui, sans-serif" font-size="18" font-weight="500" fill="#645b4e">Monitor Sistem</text><rect x="42" y="324" width="18" height="18" rx="5" fill="#cfc6b5" /><text x="74" y="339" font-family="system-ui, sans-serif" font-size="18" font-weight="500" fill="#645b4e">Bersih</text><rect x="42" y="388" width="18" height="18" rx="5" fill="#cfc6b5" /><text x="74" y="403" font-family="system-ui, sans-serif" font-size="18" font-weight="500" fill="#645b4e">Cache Browser</text><rect x="28" y="436" width="264" height="50" rx="10" fill="#ffffff" stroke="#ddd5c5" stroke-width="2" /><rect x="42" y="452" width="18" height="18" rx="5" fill="#0f766e" /><text x="74" y="467" font-family="system-ui, sans-serif" font-size="18" font-weight="700" fill="#0b4f4a">Recycle Bin</text><rect x="42" y="516" width="18" height="18" rx="5" fill="#cfc6b5" /><text x="74" y="531" font-family="system-ui, sans-serif" font-size="18" font-weight="500" fill="#645b4e">Uninstaller</text>
-  <rect x="28" y="904" width="264" height="56" rx="10" fill="#e6f2f0" stroke="#c8e3de" stroke-width="1.5" />
-  <text x="48" y="938" font-family="monospace" font-size="15" font-weight="600" fill="#0b4f4a">RAM teruji: 9,8 MB</text>
+  <defs>
+    <filter id="cardShadow" x="-4%" y="-6%" width="108%" height="118%">
+      <feDropShadow dx="0" dy="4" stdDeviation="7" flood-color="#2b2720" flood-opacity="0.06"/>
+    </filter>
+    <filter id="softShadow" x="-4%" y="-8%" width="108%" height="124%">
+      <feDropShadow dx="0" dy="2" stdDeviation="4" flood-color="#2b2720" flood-opacity="0.07"/>
+    </filter>
+    <filter id="heroShadow" x="-3%" y="-6%" width="106%" height="122%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#115e59" flood-opacity="0.18"/>
+    </filter>
+    <linearGradient id="heroGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0d544f"/>
+      <stop offset="100%" stop-color="#115e59"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="#faf7f2"/>
+  <rect x="0" y="0" width="324" height="1000" fill="#f2ede3"/>
+  <line x1="324" y1="0" x2="324" y2="1000" stroke="#ddd5c5" stroke-width="1.5"/>
+  
+  <g transform="translate(26,24) scale(0.47)">
+    <defs>
+      <linearGradient id="rbLogoBg" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+        <stop offset="0%" stop-color="#0d544f"/>
+        <stop offset="100%" stop-color="#147a72"/>
+      </linearGradient>
+    </defs>
+    <rect x="3" y="3" width="58" height="58" rx="14" fill="url(#rbLogoBg)"/>
+    <rect x="3.75" y="3.75" width="56.5" height="56.5" rx="13.25" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.5"/>
+    <polygon points="14,36 32,45 32,51.5 14,42.5" fill="#cfc3ae"/>
+    <polygon points="50,36 32,45 32,51.5 50,42.5" fill="#b7aa93"/>
+    <polygon points="32,27 50,36 32,45 14,36" fill="#faf7f2"/>
+    <polygon points="18,28.5 32,35.5 32,39.5 18,32.5" fill="#77bcae"/>
+    <polygon points="46,28.5 32,35.5 32,39.5 46,32.5" fill="#5da697"/>
+    <polygon points="32,21.5 46,28.5 32,35.5 18,28.5" fill="#b6e2d8"/>
+    <polygon points="22,18 32,23 32,28 22,23" fill="#d96b27"/>
+    <polygon points="42,18 32,23 32,28 42,23" fill="#b84f14"/>
+    <polygon points="32,13 42,18 32,23 22,18" fill="#f3a668"/>
+  </g>
 
-  <!-- Main content placeholder area -->
-  <text x="384" y="92" font-family="system-ui, sans-serif" font-size="34" font-weight="800" fill="#2b2720">Recycle Bin</text>
-  <text x="384" y="128" font-family="system-ui, sans-serif" font-size="20" fill="#645b4e">Lihat ukuran file terhapus & kosongkan dengan konfirmasi</text>
+  <text x="68" y="46" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="21" font-weight="700" fill="#2b2720">Rebahan Byte</text>
+  <g transform="translate(36,96) scale(1.200)" fill="none" stroke="#645b4e" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 9.8L10 4.2l6.5 5.6v6.7a1 1 0 0 1-1 1h-3.6v-4.8H8.1v4.8H4.5a1 1 0 0 1-1-1V9.8z"/></g><text x="74" y="114" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18.5" font-weight="500" fill="#2b2720">Beranda</text>
+  <text x="30" y="174" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16.5" font-weight="700" fill="#645b4e">Rawat PC</text><g transform="translate(282,158) scale(1.000)" fill="none" stroke="#645b4e" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5.2 7.5L10 12.5l4.8-5"/></g>
+  <g transform="translate(36,204) scale(1.200)" fill="none" stroke="#645b4e" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15.5a6.5 6.5 0 1 1 6.5-6.5M10 10l3.8-3.8M4.5 13.5h11"/></g><text x="74" y="222" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18.5" font-weight="500" fill="#2b2720">Monitor</text>
+  <g transform="translate(36,254) scale(1.200)" fill="none" stroke="#645b4e" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M14.8 3.5l1.7 1.7-6.2 6.2-1.7-1.7 6.2-6.2zM8.2 10.2l1.6 1.6-1.8 4.7-4.5-1.4 4.7-4.9z"/></g><text x="74" y="272" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18.5" font-weight="500" fill="#2b2720">Bersih-bersih Drive</text>
+  <g transform="translate(36,304) scale(1.200)" fill="none" stroke="#645b4e" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6.8"/><path d="M3.4 10h13.2M10 3.2c2 2.2 2 11.4 0 13.6M10 3.2c-2 2.2-2 11.4 0 13.6"/></g><text x="74" y="322" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18.5" font-weight="500" fill="#2b2720">Cache Browser</text>
+  <rect x="14" y="342" width="296" height="48" rx="11" fill="#ffffff" filter="url(#softShadow)"/><rect x="19" y="352" width="4.5" height="28" rx="2.25" fill="#0f766e"/><g transform="translate(36,354) scale(1.200)" fill="none" stroke="#0f766e" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6h11M7.5 6V4.5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1V6M6.2 6l.7 10a1 1 0 0 0 1 .9h4.2a1 1 0 0 0 1-.9l.7-10"/></g><text x="74" y="372" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18.5" font-weight="700" fill="#0b4f4a">Recycle Bin</text>
+  <g transform="translate(36,404) scale(1.200)" fill="none" stroke="#645b4e" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="5.2" height="5.2" rx="1.2"/><rect x="11.3" y="3.5" width="5.2" height="5.2" rx="1.2"/><rect x="3.5" y="11.3" width="5.2" height="5.2" rx="1.2"/><rect x="11.3" y="11.3" width="5.2" height="5.2" rx="1.2"/></g><text x="74" y="422" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="18.5" font-weight="500" fill="#2b2720">Uninstaller</text>
+  <text x="30" y="478" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16.5" font-weight="700" fill="#645b4e">Alat PDF</text><g transform="translate(282,462) scale(1.000)" fill="none" stroke="#645b4e" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 5.2L12.5 10l-5 4.8"/></g><rect x="206" y="460" width="66" height="25" rx="6" fill="#e6f2f0"/><text x="239" y="477" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700" fill="#0b4f4a">Rilis 2</text>
+  <text x="30" y="530" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16.5" font-weight="700" fill="#645b4e">Pengaturan</text><g transform="translate(282,514) scale(1.000)" fill="none" stroke="#645b4e" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 5.2L12.5 10l-5 4.8"/></g>
+  <rect x="14" y="932" width="296" height="48" rx="11" fill="#e7e1d5" stroke="#ddd5c5" stroke-width="1.5"/>
+  <circle cx="34" cy="956" r="5" fill="#0f766e"/>
+  <text x="48" y="962" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="600" fill="#645b4e">RAM aplikasi</text>
+  <text x="294" y="962" text-anchor="end" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" fill="#0b4f4a">9,8 MB</text>
+  <text x="366" y="48" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16.5" fill="#645b4e">Rawat PC / Recycle Bin</text><text x="366" y="88" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="31" font-weight="700" fill="#2b2720">Recycle Bin</text>
+  
+  <text x="366" y="124" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16.5" fill="#645b4e">Isi Recycle Bin di setiap drive. Mengosongkannya menghapus file secara permanen.</text>
+  <rect x="366" y="156" width="1192" height="196" rx="16" fill="#ffffff" stroke="#ddd5c5" stroke-width="1.5" filter="url(#cardShadow)"/>
+  <rect x="392" y="192" width="44" height="44" rx="9" fill="#fdf1e2"/><g transform="translate(403,203) scale(1.100)" fill="none" stroke="#8a3b08" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6h11M7.5 6V4.5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1V6M6.2 6l.7 10a1 1 0 0 0 1 .9h4.2a1 1 0 0 0 1-.9l.7-10"/></g><text x="454" y="221" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="19" font-weight="600" fill="#2b2720">Drive C:</text><text x="1364" y="221" text-anchor="end" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#645b4e">38 item</text><text x="1526" y="221" text-anchor="end" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="#2b2720">412,6 MB</text><line x1="386" y1="256" x2="1538" y2="256" stroke="#ede7da" stroke-width="1.5"/><rect x="392" y="276" width="44" height="44" rx="9" fill="#fdf1e2"/><g transform="translate(403,287) scale(1.100)" fill="none" stroke="#8a3b08" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6h11M7.5 6V4.5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1V6M6.2 6l.7 10a1 1 0 0 0 1 .9h4.2a1 1 0 0 0 1-.9l.7-10"/></g><text x="454" y="305" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="19" font-weight="600" fill="#2b2720">Drive D:</text><text x="1364" y="305" text-anchor="end" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" fill="#645b4e">12 item</text><text x="1526" y="305" text-anchor="end" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="19" font-weight="700" fill="#2b2720">1,18 GB</text>
 
-  <rect x="384" y="176" width="1152" height="756" rx="18" fill="#ffffff" stroke="#ddd5c5" stroke-width="3" stroke-dasharray="14 10" />
-  <rect x="650" y="420" width="620" height="236" rx="16" fill="#faf7f2" stroke="#ddd5c5" stroke-width="2" />
-  <text x="960" y="486" text-anchor="middle" font-family="system-ui, sans-serif" font-size="28" font-weight="700" fill="#2b2720">Placeholder Screenshot: Recycle Bin</text>
-  <text x="960" y="532" text-anchor="middle" font-family="monospace" font-size="19" fill="#0f766e">rebahan-byte-apps/assets/screens/recycle-bin.png</text>
-  <text x="960" y="570" text-anchor="middle" font-family="monospace" font-size="17" fill="#645b4e">Rekomendasi ukuran: 1600 x 1000 px (rasio 16:10)</text>
-  <text x="960" y="612" text-anchor="middle" font-family="system-ui, sans-serif" font-size="16" fill="#8c8273">Ganti path di rebahan-byte-apps/config.js dan index.html saat screenshot siap</text>
+  <!-- Bottom action bar -->
+  <text x="366" y="408" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17.5" font-weight="600" fill="#645b4e">Total: 50 item, 1,58 GB</text>
+  <rect x="906" y="378" width="162" height="46" rx="10" fill="#ffffff" stroke="#ddd5c5" stroke-width="1.5"/><g transform="translate(920,391) scale(1.000)" fill="none" stroke="#2b2720" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M15.8 10a5.8 5.8 0 1 1-1.5-3.9M15.8 4.2v2.9h-2.9"/></g><text x="948" y="407" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16.5" font-weight="600" fill="#2b2720">Muat ulang</text>
+  <rect x="1082" y="378" width="212" height="46" rx="10" fill="#ffffff" stroke="#ddd5c5" stroke-width="1.5"/><g transform="translate(1096,391) scale(1.000)" fill="none" stroke="#2b2720" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3.2 6.2a1.4 1.4 0 0 1 1.4-1.4h3.5l1.6 1.7h5.7a1.4 1.4 0 0 1 1.4 1.4v6.7a1.4 1.4 0 0 1-1.4 1.4H4.6a1.4 1.4 0 0 1-1.4-1.4V6.2z"/></g><text x="1124" y="407" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="16.5" font-weight="600" fill="#2b2720">Buka di Explorer</text>
+  <rect x="1308" y="378" width="250" height="46" rx="10" fill="#c2410c"/><text x="1433" y="407" text-anchor="middle" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="17" font-weight="600" fill="#ffffff">Kosongkan Recycle Bin</text>
+
 </svg>

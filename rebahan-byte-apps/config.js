@@ -24,7 +24,7 @@ window.RB_CONFIG = {
     releaseDate: "2026-12-07",
   },
 
-  // Swap these placeholder SVGs with your real .png / .jpg screenshots later
+  // Faithful UI screen previews (1600x1000 SVG); swap with PNG screenshots if desired
   screens: [
     {
       id: "beranda",
