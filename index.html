@@ -18,9 +18,9 @@
   <meta property="og:description" content="Aplikasi Windows native berbasis Rust dan Slint: monitor sistem, pembersih sampah, cache browser, Recycle Bin, dan uninstaller. Offline, gratis, open source MIT." />
   <meta property="og:url" content="https://rebahanbyte.github.io/" />
 
-  <link rel="stylesheet" href="shared/tokens.css?v=0.2.0" />
-  <link rel="stylesheet" href="shared/base.css?v=0.2.0" />
-  <link rel="stylesheet" href="rebahan-byte-apps/page.css?v=0.2.0" />
+  <link rel="stylesheet" href="shared/tokens.css?v=0.3.0" />
+  <link rel="stylesheet" href="shared/base.css?v=0.3.0" />
+  <link rel="stylesheet" href="rebahan-byte-apps/page.css?v=0.3.0" />
 </head>
 <body>
 
@@ -33,12 +33,13 @@
     <span class="ver-pill" id="navVer">v0.1.1</span>
 
     <nav class="nav-links" aria-label="Navigasi utama">
+      <a href="#video" data-i18n="nav.video">Video</a>
       <a href="#fitur" data-i18n="nav.feat">Fitur</a>
       <a href="#rilis-2" data-i18n="nav.roadmap">Rilis 2</a>
       <a href="#install" data-i18n="nav.install">Install</a>
       <a href="#changelog" data-i18n="nav.changelog">Changelog</a>
       <a href="#faq" data-i18n="nav.faq">FAQ</a>
-      <a href="#donasi" data-i18n="nav.donate">Donasi</a>
+      <a href="#donasi" data-i18n="nav.donate">Dukung</a>
     </nav>
 
     <div class="nav-ctrls">
@@ -130,6 +131,26 @@
     </div>
   </section>
 
+  <!-- FEATURED VIDEO DEMO (TOP PRIORITY RIGHT AFTER HERO) -->
+  <section class="section wrap" id="video">
+    <div class="video-row">
+      <div class="video-box" id="videoWrap">
+        <video id="demoVideo" preload="metadata" playsinline controls poster="rebahan-byte-apps/assets/video/poster.jpg" hidden></video>
+        <img class="video-poster" id="videoPosterImg" src="rebahan-byte-apps/assets/video/poster.jpg" alt="Poster video demo Rebahan Byte Apps" width="1920" height="1080" loading="lazy" />
+        <button type="button" class="video-play" id="videoPlayBtn" aria-label="Putar video demo">
+          <span>
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" /></svg>
+          </span>
+        </button>
+      </div>
+      <div class="video-info">
+        <h2 data-i18n="v.t">Lihat cara kerjanya dalam 1 menit</h2>
+        <p class="lead" data-i18n="v.lead">Tur singkat Rebahan Byte Apps: Monitor Sistem langsung, bersihkan file sampah &amp; cache browser tanpa sentuh login, Recycle Bin, Uninstaller, hingga cuplikan Alat PDF Offline Rilis 2.</p>
+        <p class="video-caption" id="videoNote" data-i18n="v.note">1080p HD · Narasi bahasa Indonesia + subtitle · 100% offline di PC Windows.</p>
+      </div>
+    </div>
+  </section>
+
   <!-- UNIFIED COMPACT FEATURE GRID -->
   <section class="section wrap" id="fitur">
     <div class="section-head">
@@ -213,26 +234,6 @@
           <strong data-i18n="r2.k3">Konversi</strong>
           <span data-i18n="r2.v3">PDF ke JPG, ekstrak teks, dan hitung kata tanpa internet.</span>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- COMPACT VIDEO PLACEHOLDER (SKIPPED UNTIL DEMO RECORDED) -->
-  <section class="section wrap" id="video">
-    <div class="video-row">
-      <div class="video-box" id="videoWrap">
-        <video id="demoVideo" preload="metadata" playsinline controls hidden></video>
-        <img class="video-poster" id="videoPosterImg" src="rebahan-byte-apps/assets/video/poster.svg" alt="Poster video demo Rebahan Byte Apps" width="1600" height="900" loading="lazy" />
-        <button type="button" class="video-play" id="videoPlayBtn" aria-label="Putar video demo">
-          <span>
-            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" /></svg>
-          </span>
-        </button>
-      </div>
-      <div class="video-info">
-        <h2 data-i18n="v.t">Video demo singkat</h2>
-        <p class="lead" data-i18n="v.lead">Tur singkat Beranda, Monitor Sistem, pembersihan file aman, Recycle Bin, dan Uninstaller yang berjalan ringan di Windows 11.</p>
-        <p class="video-caption" id="videoNote" data-i18n="v.note">Video demo sedang disiapkan. Tambahkan demo.mp4 ke rebahan-byte-apps/assets/video/ saat siap.</p>
       </div>
     </div>
   </section>
@@ -325,24 +326,27 @@
       <div class="section-head">
         <h2 data-i18n="d.t">Dukung proyek ini</h2>
       </div>
-      <div class="card donate-card">
-        <div class="qris-col">
-          <a class="qris-frame" id="qrisLink" href="https://saweria.co/rebahanbyte" target="_blank" rel="noopener">
-            <img id="qrisImg" src="rebahan-byte-apps/assets/donate/qris-placeholder.svg" alt="Placeholder QRIS dukungan Rebahan Byte" width="600" height="600" loading="lazy" />
+      <div class="card donate-card" id="donateCard">
+        <div class="qris-col" id="qrisCol" hidden>
+          <a class="qris-frame" id="qrisLink" href="#" target="_blank" rel="noopener">
+            <img id="qrisImg" src="" alt="QRIS dukungan Rebahan Byte" width="600" height="600" loading="lazy" />
           </a>
           <div class="qris-meta">
-            <span id="qrisHandle">saweria.co/rebahanbyte</span>
+            <span id="qrisHandle"></span>
           </div>
         </div>
 
         <div class="donate-copy">
-          <h3 data-i18n="d.h3">Traktir kopi pembuatnya</h3>
-          <p data-i18n="d.p">Dibangun mandiri dan dibagikan gratis. Dukungan sukarela membantu pengembangan pembaruan dan Alat PDF Rilis 2.</p>
-          <div class="cta-row">
-            <a class="btn primary sm" id="donatePrimary" href="https://saweria.co/rebahanbyte" target="_blank" rel="noopener" data-i18n="d.btn">Saweria</a>
-            <a class="btn sm" id="donateSecondary" href="https://trakteer.id/rebahanbyte" target="_blank" rel="noopener" data-i18n="d.btn2">Trakteer</a>
+          <h3 data-i18n="d.h3">Bantu proyek ini berkembang</h3>
+          <p data-i18n="d.p">Dibangun mandiri dan dibagikan gratis. Cara termudah mendukung pengembangan pembaruan dan Alat PDF Rilis 2 saat ini adalah memberi bintang di GitHub, membagikan ke teman, atau mengirim masukan.</p>
+          <div class="cta-row" id="donateLinksRow" hidden>
+            <a class="btn primary sm" id="donatePrimary" href="#" target="_blank" rel="noopener" hidden></a>
+            <a class="btn sm" id="donateSecondary" href="#" target="_blank" rel="noopener" hidden></a>
           </div>
-          <p class="donate-note" id="donatePlaceholderNote" data-i18n="d.placeholderNote">Tautan donasi placeholder aktif. Ubah konfigurasi donate di config.js saat siap.</p>
+          <div class="cta-row" id="supportFallbackRow">
+            <a class="btn primary sm" href="https://github.com/rebahanbyte/rebahan-byte-apps" target="_blank" rel="noopener" data-i18n="d.star">Beri ★ di GitHub</a>
+            <a class="btn sm" href="https://github.com/rebahanbyte/rebahan-byte-apps/issues" target="_blank" rel="noopener" data-i18n="d.issue">Kirim masukan</a>
+          </div>
         </div>
       </div>
     </div>
@@ -362,9 +366,9 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="shared/site-utils.js?v=0.2.0"></script>
-<script src="rebahan-byte-apps/config.js?v=0.2.0"></script>
-<script src="rebahan-byte-apps/i18n-en.js?v=0.2.0"></script>
-<script src="rebahan-byte-apps/page.js?v=0.2.0"></script>
+<script src="shared/site-utils.js?v=0.3.0"></script>
+<script src="rebahan-byte-apps/config.js?v=0.3.0"></script>
+<script src="rebahan-byte-apps/i18n-en.js?v=0.3.0"></script>
+<script src="rebahan-byte-apps/page.js?v=0.3.0"></script>
 </body>
 </html>

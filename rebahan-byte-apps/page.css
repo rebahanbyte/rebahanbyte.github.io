@@ -14,10 +14,32 @@
   align-items: center;
 }
 
+.hero-grid > *,
+.video-row > *,
+.install-grid > *,
+.bottom-grid > *,
+.roadmap-strip > *,
+.donate-card > *,
+.card {
+  min-width: 0;
+}
+
 @media (max-width: 960px) {
+  .hero {
+    padding: 20px 0 8px;
+  }
   .hero-grid {
     grid-template-columns: 1fr;
-    gap: 22px;
+    gap: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-copy .cta-row .btn {
+    flex: 1 1 100%;
+  }
+  .hero-facts {
+    gap: 10px 12px;
   }
 }
 
@@ -330,21 +352,24 @@ button.feat-item:hover {
   color: var(--ink-2);
 }
 
-/* Compact Video Demo Box (kept subtle until demo.mp4 is added) */
+/* Featured Video Demo Box (placed prominently near top of page) */
 .video-row {
   display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
-  gap: 20px;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.85fr);
+  gap: 24px;
   align-items: center;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--r-card);
-  padding: 16px;
+  border-radius: var(--r-hero);
+  padding: 18px;
+  box-shadow: var(--shadow-win);
 }
 
-@media (max-width: 800px) {
+@media (max-width: 860px) {
   .video-row {
     grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 14px;
   }
 }
 
@@ -463,12 +488,19 @@ button.feat-item:hover {
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+  max-width: 100%;
   background: var(--code-bg);
   color: var(--code-ink);
   border-radius: var(--r-md);
   padding: 9px 12px;
   font: 400 12px/1.4 var(--f-mono);
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.cmd-box > span {
+  min-width: 0;
+  white-space: nowrap;
 }
 
 .cmd-copy {
@@ -620,6 +652,10 @@ button.feat-item:hover {
   grid-template-columns: 150px minmax(0, 1fr);
   gap: 16px;
   align-items: start;
+}
+
+.donate-card.no-qris {
+  grid-template-columns: 1fr;
 }
 
 @media (max-width: 520px) {

@@ -82,21 +82,20 @@ window.RB_CONFIG = {
     },
   ],
 
-  // Video demo: set videoSrc to "rebahan-byte-apps/assets/video/demo.mp4" once ready
+  // Video demo (rendered in GitHub Actions from Remotion v2)
   video: {
-    videoSrc: "",
-    posterSrc: "rebahan-byte-apps/assets/video/poster.svg",
+    videoSrc: "rebahan-byte-apps/assets/video/demo.mp4",
+    posterSrc: "rebahan-byte-apps/assets/video/poster.jpg",
   },
 
-  // Donation / Support config (update URL & QRIS image when ready)
+  // Donation / Support config — leave empty until real links & QRIS are ready
   donate: {
-    platformName: "Saweria / Trakteer",
-    displayHandle: "saweria.co/rebahanbyte",
-    primaryUrl: "https://saweria.co/rebahanbyte",
-    secondaryName: "Trakteer",
-    secondaryUrl: "https://trakteer.id/rebahanbyte",
-    qrisImage: "rebahan-byte-apps/assets/donate/qris-placeholder.svg",
-    isPlaceholder: true,
+    primaryName: "",
+    primaryUrl: "",
+    secondaryName: "",
+    secondaryUrl: "",
+    displayHandle: "",
+    qrisImage: "",
   },
 
   // Static fallback changelog if GitHub Releases / CHANGELOG.md is not yet published

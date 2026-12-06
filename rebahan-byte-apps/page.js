@@ -37,23 +37,48 @@
     setText("pDl", String(cfg.fallback.downloads));
     setText("pForks", String(cfg.fallback.forks));
 
-    // Donation links & QRIS
-    setHref("donatePrimary", cfg.donate.primaryUrl);
-    setHref("donateSecondary", cfg.donate.secondaryUrl);
-    setHref("qrisLink", cfg.donate.primaryUrl);
-    setText("qrisPlatform", cfg.donate.platformName);
-    setText("qrisHandle", cfg.donate.displayHandle);
-
+    // Optional Donation links & QRIS (only shown once real URLs/QRIS exist in config.js)
+    const donateCard = document.getElementById("donateCard");
+    const qrisCol = document.getElementById("qrisCol");
     const qrisImg = document.getElementById("qrisImg");
-    if (qrisImg) qrisImg.src = cfg.donate.qrisImage;
+    const qrisLink = document.getElementById("qrisLink");
+    const donateLinksRow = document.getElementById("donateLinksRow");
+    const donatePrimary = document.getElementById("donatePrimary");
+    const donateSecondary = document.getElementById("donateSecondary");
+    const supportFallbackRow = document.getElementById("supportFallbackRow");
 
-    const donateNote = document.getElementById("donatePlaceholderNote");
-    if (donateNote) donateNote.hidden = !cfg.donate.isPlaceholder;
+    const hasQris = Boolean(cfg.donate?.qrisImage);
+    const hasPrimary = Boolean(cfg.donate?.primaryUrl);
+    const hasSecondary = Boolean(cfg.donate?.secondaryUrl);
+
+    if (qrisCol) qrisCol.hidden = !hasQris;
+    if (donateCard) donateCard.classList.toggle("no-qris", !hasQris);
+    if (hasQris && qrisImg) {
+      qrisImg.src = cfg.donate.qrisImage;
+      if (qrisLink) qrisLink.href = cfg.donate.primaryUrl || "#donasi";
+      setText("qrisHandle", cfg.donate.displayHandle || "");
+    }
+
+    if (donatePrimary) {
+      donatePrimary.hidden = !hasPrimary;
+      if (hasPrimary) {
+        donatePrimary.href = cfg.donate.primaryUrl;
+        donatePrimary.textContent = cfg.donate.primaryName || "Donasi";
+      }
+    }
+    if (donateSecondary) {
+      donateSecondary.hidden = !hasSecondary;
+      if (hasSecondary) {
+        donateSecondary.href = cfg.donate.secondaryUrl;
+        donateSecondary.textContent = cfg.donate.secondaryName || "Dukung";
+      }
+    }
+    if (donateLinksRow) donateLinksRow.hidden = !(hasPrimary || hasSecondary);
+    if (supportFallbackRow) supportFallbackRow.hidden = hasPrimary || hasSecondary;
 
     // Video setup
     const videoEl = document.getElementById("demoVideo");
     const posterImg = document.getElementById("videoPosterImg");
-    const videoNote = document.getElementById("videoNote");
     const videoWrap = document.getElementById("videoWrap");
     const playBtn = document.getElementById("videoPlayBtn");
 
@@ -64,12 +89,12 @@
       videoEl.poster = cfg.video.posterSrc;
       videoEl.hidden = false;
       if (posterImg) posterImg.hidden = true;
-      if (videoNote) videoNote.hidden = true;
 
       playBtn?.addEventListener("click", () => {
         videoWrap?.classList.add("playing");
         videoEl.play().catch(() => {});
       });
+      videoEl.addEventListener("play", () => videoWrap?.classList.add("playing"));
       videoEl.addEventListener("pause", () => videoWrap?.classList.remove("playing"));
       videoEl.addEventListener("ended", () => videoWrap?.classList.remove("playing"));
     } else {

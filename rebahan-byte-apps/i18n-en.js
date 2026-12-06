@@ -3,6 +3,7 @@
    ========================================================================== */
 
 window.RB_EN = {
+  "nav.video": "Video",
   "nav.feat": "Features",
   "nav.roadmap": "Release 2",
   "nav.install": "Install",
@@ -47,9 +48,9 @@ window.RB_EN = {
   "r2.v3": "PDF to JPG, extract text, and count words completely offline.",
   "r2.watch": "Get notified via <a href=\"https://github.com/rebahanbyte/rebahan-byte-apps\" target=\"_blank\" rel=\"noopener\">Watch Releases on GitHub</a>.",
 
-  "v.t": "Short demo video",
-  "v.lead": "Quick tour of Home, System Monitor, safe cleanup, Recycle Bin, and Uninstaller running lightly on Windows 11.",
-  "v.note": "Demo video is in progress. Add demo.mp4 to rebahan-byte-apps/assets/video/ when ready.",
+  "v.t": "Watch how it works in 1 minute",
+  "v.lead": "A quick animated tour of Rebahan Byte Apps: real-time System Monitor, safe cleanup and browser cache without touching logins, Recycle Bin, Uninstaller, and a sneak peek at Release 2 Offline PDF Tools.",
+  "v.note": "1080p HD · Indonesian narration with subtitles · 100% offline desktop app.",
 
   "i.t": "Install on Windows",
   "i.lead": "Free under the MIT license. Pick the standard NSIS installer or the portable executable.",
@@ -85,11 +86,10 @@ window.RB_EN = {
   "q.5a": "Offline PDF Tools are planned for Release 2. Enable Watch Releases on GitHub to get notified.",
 
   "d.t": "Support this project",
-  "d.h3": "Buy the maker a coffee",
-  "d.p": "Built independently and shared for free. Voluntary support helps fund updates and Release 2 PDF tools.",
-  "d.btn": "Saweria",
-  "d.btn2": "Trakteer",
-  "d.placeholderNote": "Placeholder donation link active. Update donate settings in config.js when ready.",
+  "d.h3": "Help the project grow",
+  "d.p": "Built independently and shared for free. The best way to support updates and Release 2 Offline PDF Tools right now is starring on GitHub, sharing it, or sending feedback.",
+  "d.star": "Star ★ on GitHub",
+  "d.issue": "Send feedback",
 
   "ft.lic": "MIT License",
   "ft.rel": "All releases",
